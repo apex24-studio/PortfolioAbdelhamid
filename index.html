@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdelhamid Elsayed | الذكاء الاصطناعي وعلوم البيانات - جامعة المنوفية</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="البورتفوليو الشخصي للمهندس Abdelhamid Elsayed - طالب كلية الذكاء الاصطناعي جامعة المنوفية دفعة 2025 قسم علوم البيانات. مهتم بالتعلم الآلي والعميق وتحليل البيانات.">
+    <meta name="keywords" content="Abdelhamid Elsayed, عبدالحميد السيد, الذكاء الاصطناعي, علوم البيانات, جامعة المنوفية, Data Science, Machine Learning, Python, AI Portfolio">
+    <meta name="author" content="Abdelhamid Elsayed">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Fira+Code:wght@400;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- خلفية النود العصبية التفاعلية -->
+    <canvas id="neural-canvas"></canvas>
+
+    <!-- شريط التنقل العلوي (Navigation Glassbar) -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="brand-logo">
+                <div class="brand-icon"><i class="fas fa-brain"></i></div>
+                <div class="brand-text"><span id="navName">Abdelhamid Elsayed</span></div>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#hero" class="nav-link active">الرئيسية</a></li>
+                <li><a href="#about" class="nav-link">عن Abdelhamid</a></li>
+                <li><a href="#skills" class="nav-link">المهارات والتقنيات</a></li>
+                <li><a href="#projects" class="nav-link">معرض المشاريع</a></li>
+                <li><a href="#timeline" class="nav-link">المسيرة الأكاديمية</a></li>
+                <li><a href="#contact" class="nav-link">تواصل معي</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button id="langToggleBtn" class="lang-btn" title="تغيير اللغة Switch Language">
+                    <i class="fas fa-globe"></i>
+                    <span class="lang-text">English</span>
+                </button>
+                <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle Navigation Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- قسم الاستقبال الرئيسي (Hero Section) -->
+    <section id="hero" class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <!-- الجزء النصي والتراحيبي -->
+                <div class="hero-text-content">
+                    <div class="badge-pill">
+                        <span class="badge-pulse"></span>
+                        <span id="heroBadgeText">كلية الذكاء الاصطناعي - جامعة المنوفية (قسم علوم البيانات - دفعة 2025)</span>
+                    </div>
+
+                    <h1 class="hero-title">
+                        مرحباً، أنا <br>
+                        <span class="gradient-text" id="heroName">Abdelhamid Elsayed</span>
+                    </h1>
+
+                    <div class="typing-container">
+                        <i class="fas fa-terminal" style="color: var(--primary-cyan); font-size: 1.1rem;"></i>
+                        <span id="typingText"></span>
+                        <span class="typing-cursor"></span>
+                    </div>
+
+                    <p class="hero-description" id="heroBio">
+                        طالب بكلية الذكاء الاصطناعي بجامعة المنوفية (انضمام دفعة 2025)، متخصص في علوم البيانات. شغوف بتحويل البيانات الضخمة والمعقدة إلى رؤى تنبؤية وأنظمة ذكاء اصطناعي تفاعلية تخدم المستقبل.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#projects" class="btn btn-primary">
+                            <i class="fas fa-laptop-code"></i> استكشف معرض العمل
+                        </a>
+                        <a href="#contact" class="btn btn-secondary">
+                            <i class="fas fa-paper-plane"></i> تواصل معي
+                        </a>
+                    </div>
+                </div>
+
+                <!-- الجزء البصري والصورة الشخصية -->
+                <div class="hero-image-wrapper">
+                    <div class="avatar-card">
+                        <div class="avatar-img-container">
+                            <img src="abdelhamid.jpg" alt="Abdelhamid Elsayed - طالب كلية الذكاء الاصطناعي جامعة المنوفية" id="heroPhoto">
+                        </div>
+
+                        <!-- الشارات الطافية حول الصورة -->
+                        <div class="floating-badge badge-top">
+                            <i class="fas fa-graduation-cap" style="color: var(--primary-cyan);"></i>
+                            <div class="badge-info">
+                                <h5>جامعة المنوفية</h5>
+                                <p>علوم البيانات (دفعة 2025)</p>
+                            </div>
+                        </div>
+
+                        <div class="floating-badge badge-bottom">
+                            <i class="fas fa-robot" style="color: var(--accent-purple);"></i>
+                            <div class="badge-info">
+                                <h5>ذكاء اصطناعي</h5>
+                                <p>Machine Learning & AI</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شبكة الإحصائيات والأرقام الأكاديمية -->
+            <div class="stats-grid" id="statsContainer"></div>
+        </div>
+    </section>
+
+    <!-- قسم عن Abdelhamid (About Section) -->
+    <section id="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">هوية أكاديمية وشغف بالتقنية</span>
+                <h2 class="section-title">من هو Abdelhamid Elsayed؟</h2>
+                <p class="section-subtitle">نظرة عامة على الرؤية الأكاديمية ومجالات التخصص والاهتمامات المستقبلية في عالم علوم البيانات.</p>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-text-card">
+                    <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--primary-cyan);">
+                        <i class="fas fa-quote-right" style="margin-left: 0.5rem;"></i> رحلتي في كلية الذكاء الاصطناعي
+                    </h3>
+                    <p id="aboutBio">
+                        أدرس حالياً في كلية الذكاء الاصطناعي بجامعة المنوفية قسم علوم البيانات (دفعة 2025). أتطلع لبناء أساس متين يجمع بين الجانب الأكاديمي النظري والتطبيق البرمجي الفعلي بلغة بايثون وقواعد البيانات ومكتبات التعلم الآلي.
+                    </p>
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem;">
+                        <span class="project-tag"><i class="fas fa-check-circle" style="color: var(--accent-emerald);"></i> تحليل البيانات (EDA)</span>
+                        <span class="project-tag"><i class="fas fa-check-circle" style="color: var(--accent-emerald);"></i> الخوارزميات التنبؤية</span>
+                        <span class="project-tag"><i class="fas fa-check-circle" style="color: var(--accent-emerald);"></i> بايثون وهياكل البيانات</span>
+                    </div>
+                </div>
+
+                <div class="focus-cards-grid" id="focusContainer"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المهارات والتقنيات (Skills Section) -->
+    <section id="skills" style="background: rgba(15, 23, 42, 0.3);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">أدوات وتحليلات</span>
+                <h2 class="section-title">المهارات والتقنيات البرمجية</h2>
+                <p class="section-subtitle">حزمة الأدوات والمكتبات التي أعمل بها وأدرسها بانتظام لتطوير النماذج وتحليل البيانات.</p>
+            </div>
+
+            <div class="skills-container" id="skillsContainer"></div>
+        </div>
+    </section>
+
+    <!-- قسم معرض المشاريع الهيكلي (Projects Showcase) -->
+    <section id="projects">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">تطبيقات قادمة ومخططات</span>
+                <h2 class="section-title">معرض المشاريع وعلوم البيانات</h2>
+                <p class="section-subtitle">المشروعات والقوالب النموذجية الجاري العمل عليها لتكون حجر الأساس لبورتفوليو احترافي متكامل.</p>
+            </div>
+
+            <!-- أزرار الفلترة التصنيفية -->
+            <div class="project-filters">
+                <button class="filter-btn active" data-filter="all">الكل (All Projects)</button>
+                <button class="filter-btn" data-filter="ml">التعلم الآلي (Machine Learning)</button>
+                <button class="filter-btn" data-filter="analytics">تحليل البيانات (Analytics)</button>
+                <button class="filter-btn" data-filter="nlp">معالجة اللغات (NLP)</button>
+                <button class="filter-btn" data-filter="vision">الرؤية الحاسوبية (Vision)</button>
+            </div>
+
+            <!-- شبكة المشاريع -->
+            <div class="projects-grid" id="projectsGrid"></div>
+
+            <!-- صندوق الإرشاد والتسهيل لعبدالحميد -->
+            <div class="add-project-hint">
+                <i class="fas fa-lightbulb" style="font-size: 2rem; color: var(--accent-amber); margin-bottom: 0.8rem;"></i>
+                <h4>كيف تضيف مشروعاتك الحقيقية مستقبلاً بكل سهولة؟</h4>
+                <p>
+                    تم تصميم الموقع بهيكلية ذكية تفصل البيانات عن الكود! عندما تنهي أي مشروع جديد في الكلية أو على Kaggle، كل ما عليك هو فتح الملف <code>profileData.js</code> وإضافة تفاصيل مشروعك ورابط GitHub وسيظهر مباشرة داخل الموقع بشكل تلقائي وسينمائي!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المسيرة الأكاديمية (Academic Timeline) -->
+    <section id="timeline" style="background: rgba(15, 23, 42, 0.2);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">خطوات ومحطات</span>
+                <h2 class="section-title">المسيرة الأكاديمية والتطوير الذاتي</h2>
+                <p class="section-subtitle">التدرج الأكاديمي بكلية الذكاء الاصطناعي جامعة المنوفية (دفعة 2025) والأهداف المستقبلية.</p>
+            </div>
+
+            <div class="timeline" id="timelineContainer"></div>
+        </div>
+    </section>
+
+    <!-- قسم تواصل معي (Contact Section) -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">شبكات التواصل والربط</span>
+                <h2 class="section-title">تواصل مع Abdelhamid Elsayed</h2>
+                <p class="section-subtitle">يسعدني دائماً التواصل للنقاش حول مشاريع البيانات، التعاون الأكاديمي، أو تبادل الخبرات في الذكاء الاصطناعي.</p>
+            </div>
+
+            <div class="contact-grid">
+                <!-- بطاقة بيانات الاتصال -->
+                <div class="contact-info-card">
+                    <h3 style="font-size: 1.4rem; margin-bottom: 1.8rem; color: var(--text-main);">معلومات الاتصال المباشر</h3>
+
+                    <div class="contact-method">
+                        <div class="contact-icon"><i class="fas fa-university"></i></div>
+                        <div class="contact-details">
+                            <h5>الجامعة والكلية</h5>
+                            <p>جامعة المنوفية - كلية الذكاء الاصطناعي (دفعة 2025)</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-method">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div class="contact-details">
+                            <h5>البريد الإلكتروني</h5>
+                            <a id="contactEmail" href="mailto:abdelhamid.elsayed@ai.menofia.edu.eg">abdelhamid.elsayed@ai.menofia.edu.eg</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-method">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="contact-details">
+                            <h5>الموقع الجغرافي</h5>
+                            <p id="contactLocation">شبين الكوم - محافظة المنوفية - مصر</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 2.5rem;">
+                        <h5 style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">المنصات والشبكات المهنية</h5>
+                        <div class="social-links">
+                            <a href="https://github.com/" target="_blank" class="social-btn" title="GitHub Profile"><i class="fab fa-github"></i></a>
+                            <a href="https://linkedin.com/" target="_blank" class="social-btn" title="LinkedIn Profile"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="https://kaggle.com/" target="_blank" class="social-btn" title="Kaggle Datasets"><i class="fab fa-kaggle"></i></a>
+                            <a href="mailto:abdelhamid.elsayed@ai.menofia.edu.eg" class="social-btn" title="Send Email"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- نموذج الرسائل المباشر -->
+                <div class="contact-form-card">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="senderName">الاسم الكامل (Your Name)</label>
+                            <input type="text" id="senderName" class="form-input" placeholder="أدخل اسمك الكريم" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="senderEmail">البريد الإلكتروني (Email Address)</label>
+                            <input type="email" id="senderEmail" class="form-input" placeholder="example@domain.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="senderMessage">نص الرسالة أو استفسار المشروع (Message)</label>
+                            <textarea id="senderMessage" class="form-textarea" placeholder="اكتب رسالتك هنا..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            <i class="fas fa-paper-plane"></i> إرسال الرسالة الآن
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر السفلي (Footer) -->
+    <footer>
+        <div class="container">
+            <p>
+                جميع الحقوق محفوظة &copy; 2026 <span>Abdelhamid Elsayed</span> | طالب كلية الذكاء الاصطناعي جامعة المنوفية (قسم علوم البيانات)
+            </p>
+        </div>
+    </footer>
+
+    <!-- تحميل البرمجيات والبيانات -->
+    <script src="profileData.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
