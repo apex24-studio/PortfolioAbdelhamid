@@ -207,17 +207,16 @@ const profileData = {
         }
     ],
 
-    // بيانات التواصل
+    // بيانات التواصل وشبكات التواصل الاجتماعي
     contact: {
         email: "abdelhamid.elsayed@ai.menofia.edu.eg",
-        phone: "+20 100 000 0000",
         locationAr: "شبين الكوم - محافظة المنوفية - مصر",
         locationEn: "Shebin El-Kom, Menoufia Governorate, Egypt",
         socials: {
-            github: "https://github.com/",
-            linkedin: "https://linkedin.com/in/",
-            kaggle: "https://kaggle.com/",
-            whatsapp: "https://wa.me/"
+            facebook: "https://www.facebook.com/share/1Er74hv423/",
+            instagram: "https://www.instagram.com/medoe_lmarakby?igsh=YWpia3Bqc3B3bHo0",
+            whatsapp: "MedoElmarakby",
+            telegram: "https://t.me/MedoElmarakby"
         }
     }
 };

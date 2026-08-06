@@ -31,15 +31,36 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // إعداد القائمة المتجاوبة للهواتف (Mobile Menu Toggle)
+    // إعداد القائمة المتجاوبة للهواتف (Mobile Menu Toggle) مع الـ Overlay
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const navLinks = document.querySelector('.nav-links');
+    const navOverlay = document.getElementById('navOverlay');
+
+    function openMobileNav() {
+        navLinks.classList.add('active');
+        navOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        mobileMenuBtn.innerHTML = '<i class="fas fa-times"></i>';
+    }
+
+    function closeMobileNav() {
+        navLinks.classList.remove('active');
+        navOverlay.classList.remove('active');
+        document.body.style.overflow = '';
+        mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+    }
+
     if (mobileMenuBtn && navLinks) {
         mobileMenuBtn.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
-                ? '<i class="fas fa-times"></i>' 
-                : '<i class="fas fa-bars"></i>';
+            navLinks.classList.contains('active') ? closeMobileNav() : openMobileNav();
+        });
+
+        // إغلاق عند الضغط على الـ Overlay
+        if (navOverlay) navOverlay.addEventListener('click', closeMobileNav);
+
+        // إغلاق تلقائي عند النقر على أي رابط
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', closeMobileNav);
         });
     }
 
@@ -56,16 +77,55 @@ document.addEventListener('DOMContentLoaded', () => {
         checkSkillBars();
     });
 
-    // نموذج التواصل التفاعلي
-    const contactForm = document.getElementById('contactForm');
-    if (contactForm) {
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const msg = currentLang === 'ar' 
-                ? 'شكراً لتواصلك! تم استلام رسالتك بنجاح وسأرد عليك في أقرب وقت.' 
-                : 'Thank you for reaching out! Your message has been sent successfully.';
-            alert(msg);
-            contactForm.reset();
+    // نموذج التواصل التفاعلي وتوجيه المراسلة عبر منصات التواصل
+    const senderName = document.getElementById('senderName');
+    const senderMessage = document.getElementById('senderMessage');
+
+    const sendWhatsAppBtn = document.getElementById('sendWhatsAppBtn');
+    const sendTelegramBtn = document.getElementById('sendTelegramBtn');
+    const sendFacebookBtn = document.getElementById('sendFacebookBtn');
+    const sendInstagramBtn = document.getElementById('sendInstagramBtn');
+
+    function getFormattedText() {
+        const name = senderName ? senderName.value.trim() : '';
+        const msg = senderMessage ? senderMessage.value.trim() : '';
+        if (name && msg) {
+            return `مرحباً Abdelhamid، أنا ${name}:\n${msg}`;
+        } else if (msg) {
+            return msg;
+        } else if (name) {
+            return `مرحباً Abdelhamid، أنا ${name}`;
+        }
+        return '';
+    }
+
+    if (sendWhatsAppBtn) {
+        sendWhatsAppBtn.addEventListener('click', () => {
+            const text = getFormattedText();
+            const waUrl = text ? `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}` : 'https://wa.me/';
+            window.open(waUrl, '_blank');
+        });
+    }
+
+    if (sendTelegramBtn) {
+        sendTelegramBtn.addEventListener('click', () => {
+            const text = getFormattedText();
+            const tgUrl = text 
+                ? `https://t.me/share/url?url=https://t.me/MedoElmarakby&text=${encodeURIComponent(text)}` 
+                : 'https://t.me/MedoElmarakby';
+            window.open(tgUrl, '_blank');
+        });
+    }
+
+    if (sendFacebookBtn) {
+        sendFacebookBtn.addEventListener('click', () => {
+            window.open('https://www.facebook.com/share/1Er74hv423/', '_blank');
+        });
+    }
+
+    if (sendInstagramBtn) {
+        sendInstagramBtn.addEventListener('click', () => {
+            window.open('https://www.instagram.com/medoe_lmarakby?igsh=YWpia3Bqc3B3bHo0', '_blank');
         });
     }
 });

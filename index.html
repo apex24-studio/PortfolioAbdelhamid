@@ -26,6 +26,9 @@
     <!-- خلفية النود العصبية التفاعلية -->
     <canvas id="neural-canvas"></canvas>
 
+    <!-- طبقة الخلفية المعتمة لقائمة الهاتف -->
+    <div id="navOverlay" class="nav-overlay"></div>
+
     <!-- شريط التنقل العلوي (Navigation Glassbar) -->
     <header class="navbar">
         <div class="nav-container">
@@ -186,14 +189,8 @@
             <!-- شبكة المشاريع -->
             <div class="projects-grid" id="projectsGrid"></div>
 
-            <!-- صندوق الإرشاد والتسهيل لعبدالحميد -->
-            <div class="add-project-hint">
-                <i class="fas fa-lightbulb" style="font-size: 2rem; color: var(--accent-amber); margin-bottom: 0.8rem;"></i>
-                <h4>كيف تضيف مشروعاتك الحقيقية مستقبلاً بكل سهولة؟</h4>
-                <p>
-                    تم تصميم الموقع بهيكلية ذكية تفصل البيانات عن الكود! عندما تنهي أي مشروع جديد في الكلية أو على Kaggle، كل ما عليك هو فتح الملف <code>profileData.js</code> وإضافة تفاصيل مشروعك ورابط GitHub وسيظهر مباشرة داخل الموقع بشكل تلقائي وسينمائي!
-                </p>
-            </div>
+
+
         </div>
     </section>
 
@@ -214,62 +211,78 @@
     <section id="contact">
         <div class="container">
             <div class="section-header">
-                <span class="section-tag">شبكات التواصل والربط</span>
-                <h2 class="section-title">تواصل مع Abdelhamid Elsayed</h2>
-                <p class="section-subtitle">يسعدني دائماً التواصل للنقاش حول مشاريع البيانات، التعاون الأكاديمي، أو تبادل الخبرات في الذكاء الاصطناعي.</p>
+                <span class="section-tag">شبكات التواصل والربط المباشر</span>
+                <h2 class="section-title">تواصل مع Abdelhamid Elsayed عبر مواقع التواصل</h2>
+                <p class="section-subtitle">يسعدني دائماً التواصل للنقاش حول مشاريع البيانات والذكاء الاصطناعي عبر منصات التواصل الاجتماعي الرسمية.</p>
             </div>
 
             <div class="contact-grid">
-                <!-- بطاقة بيانات الاتصال -->
+                <!-- بطاقات بيانات الاتصال والمنصات -->
                 <div class="contact-info-card">
-                    <h3 style="font-size: 1.4rem; margin-bottom: 1.8rem; color: var(--text-main);">معلومات الاتصال المباشر</h3>
+                    <h3 style="font-size: 1.4rem; margin-bottom: 1.5rem; color: var(--text-main);">
+                        <i class="fas fa-paper-plane" style="color: var(--primary-cyan); margin-left: 0.5rem;"></i> المنصات وحسابات التواصل
+                    </h3>
 
-                    <div class="contact-method">
+                    <div class="social-channels-list">
+                        <a href="https://www.facebook.com/share/1Er74hv423/" target="_blank" class="social-channel-card fb-card">
+                            <div class="channel-icon"><i class="fab fa-facebook-f"></i></div>
+                            <div class="channel-info">
+                                <h5>Facebook</h5>
+                                <p>Abdelhamid Elsayed</p>
+                            </div>
+                            <span class="channel-action"><i class="fas fa-external-link-alt"></i></span>
+                        </a>
+
+                        <a href="https://www.instagram.com/medoe_lmarakby?igsh=YWpia3Bqc3B3bHo0" target="_blank" class="social-channel-card insta-card">
+                            <div class="channel-icon"><i class="fab fa-instagram"></i></div>
+                            <div class="channel-info">
+                                <h5>Instagram</h5>
+                                <p>@medoe_lmarakby</p>
+                            </div>
+                            <span class="channel-action"><i class="fas fa-external-link-alt"></i></span>
+                        </a>
+
+                        <a href="https://t.me/MedoElmarakby" target="_blank" class="social-channel-card tg-card">
+                            <div class="channel-icon"><i class="fab fa-telegram-plane"></i></div>
+                            <div class="channel-info">
+                                <h5>Telegram</h5>
+                                <p>Medo Elmarakby (@MedoElmarakby)</p>
+                            </div>
+                            <span class="channel-action"><i class="fas fa-external-link-alt"></i></span>
+                        </a>
+
+                        <div class="social-channel-card wa-card">
+                            <div class="channel-icon"><i class="fab fa-whatsapp"></i></div>
+                            <div class="channel-info">
+                                <h5>WhatsApp</h5>
+                                <p>MedoElmarakby</p>
+                            </div>
+                            <span class="channel-action"><i class="fas fa-check-circle" style="color: #25D366;"></i></span>
+                        </div>
+                    </div>
+
+                    <div class="contact-method" style="margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
                         <div class="contact-icon"><i class="fas fa-university"></i></div>
                         <div class="contact-details">
                             <h5>الجامعة والكلية</h5>
-                            <p>جامعة المنوفية - كلية الذكاء الاصطناعي (دفعة 2025)</p>
-                        </div>
-                    </div>
-
-                    <div class="contact-method">
-                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
-                        <div class="contact-details">
-                            <h5>البريد الإلكتروني</h5>
-                            <a id="contactEmail" href="mailto:abdelhamid.elsayed@ai.menofia.edu.eg">abdelhamid.elsayed@ai.menofia.edu.eg</a>
-                        </div>
-                    </div>
-
-                    <div class="contact-method">
-                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
-                        <div class="contact-details">
-                            <h5>الموقع الجغرافي</h5>
-                            <p id="contactLocation">شبين الكوم - محافظة المنوفية - مصر</p>
-                        </div>
-                    </div>
-
-                    <div style="margin-top: 2.5rem;">
-                        <h5 style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">المنصات والشبكات المهنية</h5>
-                        <div class="social-links">
-                            <a href="https://github.com/" target="_blank" class="social-btn" title="GitHub Profile"><i class="fab fa-github"></i></a>
-                            <a href="https://linkedin.com/" target="_blank" class="social-btn" title="LinkedIn Profile"><i class="fab fa-linkedin-in"></i></a>
-                            <a href="https://kaggle.com/" target="_blank" class="social-btn" title="Kaggle Datasets"><i class="fab fa-kaggle"></i></a>
-                            <a href="mailto:abdelhamid.elsayed@ai.menofia.edu.eg" class="social-btn" title="Send Email"><i class="fas fa-envelope"></i></a>
+                            <p>جامعة المنوفية - كلية الذكاء الاصطناعي (قسم علوم البيانات - دفعة 2025)</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- نموذج الرسائل المباشر -->
+                <!-- نموذج الرسائل المباشر لتوجيه المراسلة -->
                 <div class="contact-form-card">
+                    <h3 style="font-size: 1.4rem; margin-bottom: 0.8rem; color: var(--text-main);">
+                        <i class="fas fa-comment-dots" style="color: var(--primary-cyan); margin-left: 0.5rem;"></i> اكتب رسالتك واختر المنصة
+                    </h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem; line-height: 1.6;">
+                        اكتب نص رسالتك أدناه ثم اضغط على زر المنصة التي تود مراسلتي من خلالها لفتح المحادثة فوراً!
+                    </p>
+
                     <form id="contactForm">
                         <div class="form-group">
-                            <label for="senderName">الاسم الكامل (Your Name)</label>
+                            <label for="senderName">الاسم الكريم (Your Name)</label>
                             <input type="text" id="senderName" class="form-input" placeholder="أدخل اسمك الكريم" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="senderEmail">البريد الإلكتروني (Email Address)</label>
-                            <input type="email" id="senderEmail" class="form-input" placeholder="example@domain.com" required>
                         </div>
 
                         <div class="form-group">
@@ -277,9 +290,20 @@
                             <textarea id="senderMessage" class="form-textarea" placeholder="اكتب رسالتك هنا..." required></textarea>
                         </div>
 
-                        <button type="submit" class="btn btn-primary" style="width: 100%;">
-                            <i class="fas fa-paper-plane"></i> إرسال الرسالة الآن
-                        </button>
+                        <div class="social-send-actions">
+                            <button type="button" id="sendWhatsAppBtn" class="btn social-send-btn wa-btn">
+                                <i class="fab fa-whatsapp"></i> مراسلة عبر واتساب
+                            </button>
+                            <button type="button" id="sendTelegramBtn" class="btn social-send-btn tg-btn">
+                                <i class="fab fa-telegram-plane"></i> مراسلة عبر تليجرام
+                            </button>
+                            <button type="button" id="sendFacebookBtn" class="btn social-send-btn fb-btn">
+                                <i class="fab fa-facebook-f"></i> تواصل عبر فيسبوك
+                            </button>
+                            <button type="button" id="sendInstagramBtn" class="btn social-send-btn insta-btn">
+                                <i class="fab fa-instagram"></i> تواصل عبر إنستغرام
+                            </button>
+                        </div>
                     </form>
                 </div>
             </div>

@@ -218,8 +218,25 @@ a:hover {
 }
 
 section {
-    padding: 6rem 0;
+    padding: 5rem 0;
     position: relative;
+}
+
+/* طبقة الخلفية المعتمة لقائمة الهاتف (Nav Overlay) */
+.nav-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 998;
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.nav-overlay.active {
+    display: block;
+    opacity: 1;
 }
 
 /* الأزرار الهندسية المخصصة (Buttons) */
@@ -1219,6 +1236,156 @@ html[dir="ltr"] .timeline-item.right .timeline-dot {
     min-height: 120px;
 }
 
+/* قائمة وشبكات منصات التواصل الاجتماعي */
+.social-channels-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.social-channel-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.2rem;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    text-decoration: none;
+    transition: var(--transition-smooth);
+    cursor: pointer;
+}
+
+.social-channel-card:hover {
+    transform: translateX(-5px);
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+html[dir="ltr"] .social-channel-card:hover {
+    transform: translateX(5px);
+}
+
+.channel-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    margin-left: 1rem;
+}
+
+html[dir="ltr"] .channel-icon {
+    margin-left: 0;
+    margin-right: 1rem;
+}
+
+.channel-info h5 {
+    font-size: 1rem;
+    color: var(--text-main);
+    margin-bottom: 0.1rem;
+}
+
+.channel-info p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.channel-action {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    transition: var(--transition-smooth);
+}
+
+.social-channel-card:hover .channel-action {
+    color: var(--primary-cyan);
+    transform: scale(1.15);
+}
+
+/* ألوان المنصات الخاصة */
+.fb-card .channel-icon { background: rgba(24, 119, 242, 0.15); color: #1877F2; }
+.fb-card:hover { border-color: rgba(24, 119, 242, 0.4); box-shadow: 0 4px 20px rgba(24, 119, 242, 0.15); }
+
+.insta-card .channel-icon { background: rgba(228, 64, 95, 0.15); color: #E4405F; }
+.insta-card:hover { border-color: rgba(228, 64, 95, 0.4); box-shadow: 0 4px 20px rgba(228, 64, 95, 0.15); }
+
+.tg-card .channel-icon { background: rgba(34, 158, 217, 0.15); color: #229ED9; }
+.tg-card:hover { border-color: rgba(34, 158, 217, 0.4); box-shadow: 0 4px 20px rgba(34, 158, 217, 0.15); }
+
+.wa-card .channel-icon { background: rgba(37, 211, 102, 0.15); color: #25D366; }
+.wa-card:hover { border-color: rgba(37, 211, 102, 0.4); box-shadow: 0 4px 20px rgba(37, 211, 102, 0.15); }
+
+/* أزرار الإرسال الفوري عبر المنصات */
+.social-send-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+@media (max-width: 576px) {
+    .social-send-actions {
+        grid-template-columns: 1fr;
+    }
+}
+
+.social-send-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    font-size: 0.95rem;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.wa-btn {
+    background: #25D366;
+    color: #000;
+}
+.wa-btn:hover {
+    background: #20bd5a;
+    box-shadow: 0 0 20px rgba(37, 211, 102, 0.4);
+    transform: translateY(-2px);
+}
+
+.tg-btn {
+    background: #229ED9;
+    color: #fff;
+}
+.tg-btn:hover {
+    background: #1c88bd;
+    box-shadow: 0 0 20px rgba(34, 158, 217, 0.4);
+    transform: translateY(-2px);
+}
+
+.fb-btn {
+    background: #1877F2;
+    color: #fff;
+}
+.fb-btn:hover {
+    background: #1464cc;
+    box-shadow: 0 0 20px rgba(24, 119, 242, 0.4);
+    transform: translateY(-2px);
+}
+
+.insta-btn {
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    color: #fff;
+}
+.insta-btn:hover {
+    opacity: 0.92;
+    box-shadow: 0 0 20px rgba(228, 64, 95, 0.4);
+    transform: translateY(-2px);
+}
+
 footer {
     border-top: 1px solid var(--border-color);
     padding: 2.5rem 0;
@@ -1235,11 +1402,27 @@ footer p span {
     color: var(--primary-cyan);
 }
 
-/* التجاوب مع مختلف الأجهزة (Responsive Layout) */
+/* ==========================================
+   التجاوب المحسّن والتصميم المنظم للهواتف (Enhanced Mobile UX & Responsiveness)
+   ========================================== */
+html, body {
+    overflow-x: hidden;
+    max-width: 100vw;
+}
+
 @media (max-width: 992px) {
+    section {
+        padding: 3.5rem 0;
+    }
+
+    .section-header {
+        margin-bottom: 2.5rem;
+    }
+
     .hero-grid {
         grid-template-columns: 1fr;
         text-align: center;
+        gap: 2rem;
     }
 
     .typing-container {
@@ -1247,66 +1430,317 @@ footer p span {
     }
 
     .hero-description {
-        margin: 0 auto 2rem;
+        margin: 0 auto 1.5rem;
+        font-size: 1rem;
     }
 
     .hero-buttons {
         justify-content: center;
+        gap: 0.8rem;
     }
 
     .avatar-card {
-        width: 280px;
-        height: 330px;
+        width: 240px;
+        height: 290px;
+        margin: 0 auto;
     }
 
-    .about-grid, .playground-grid, .contact-grid {
+    .about-grid, .contact-grid {
         grid-template-columns: 1fr;
+        gap: 2rem;
     }
 
-    .timeline::before {
-        right: 20px;
-    }
-
-    html[dir="ltr"] .timeline::before {
-        left: 20px;
-    }
-
-    .timeline-item, .timeline-item.right {
-        width: 100%;
-        padding-right: 3rem;
-        padding-left: 0;
-    }
-
-    html[dir="rtl"] .timeline-item, html[dir="rtl"] .timeline-item.right {
-        padding-left: 3rem;
-        padding-right: 0;
-    }
-
-    .timeline-dot, html[dir="rtl"] .timeline-item.right .timeline-dot {
-        right: 10px;
-        left: auto;
-    }
-
-    html[dir="ltr"] .timeline-dot, html[dir="ltr"] .timeline-item.right .timeline-dot {
-        left: 10px;
-        right: auto;
+    .contact-info-card, .contact-form-card, .about-text-card {
+        padding: 1.8rem;
     }
 }
 
 @media (max-width: 768px) {
-    .nav-links {
-        display: none;
+    /* تقليل المسافات الطولية لجعل الموقع سلس وقصير على الهواتف */
+    section {
+        padding: 2.5rem 0 !important;
     }
 
-    .mobile-menu-btn {
-        display: block;
+    .section-header {
+        margin-bottom: 1.8rem !important;
     }
 
-    .hero-title {
-        font-size: 2.3rem;
+    .section-tag {
+        font-size: 0.8rem;
     }
 
     .section-title {
-        font-size: 1.8rem;
+        font-size: 1.6rem !important;
+        margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+        font-size: 0.9rem !important;
+    }
+
+    /* شريط الهيدر والقائمة المتجاوبة */
+    .mobile-menu-btn {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid var(--border-color);
+        color: var(--text-main);
+        font-size: 1.2rem;
+        cursor: pointer;
+    }
+
+    .nav-links {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 70px;
+        right: -100%;
+        width: 75%;
+        max-width: 280px;
+        height: calc(100vh - 70px);
+        background: rgba(10, 14, 23, 0.96);
+        backdrop-filter: blur(20px);
+        border-left: 1px solid var(--border-color);
+        padding: 2rem 1.5rem;
+        gap: 1.2rem;
+        transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 999;
+        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.6);
+    }
+
+    html[dir="ltr"] .nav-links {
+        right: auto;
+        left: -100%;
+        border-left: none;
+        border-right: 1px solid var(--border-color);
+        transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .nav-links.active {
+        right: 0;
+    }
+
+    html[dir="ltr"] .nav-links.active {
+        left: 0;
+    }
+
+    .nav-link {
+        font-size: 1rem;
+        padding: 0.6rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* الهيرو سكشن للهاتف */
+    .hero {
+        padding-top: 90px;
+        min-height: auto;
+    }
+
+    .badge-pill {
+        font-size: 0.75rem;
+        padding: 4px 10px;
+    }
+
+    .hero-title {
+        font-size: 1.9rem;
+        line-height: 1.3;
+    }
+
+    .floating-badge {
+        display: none; /* إخفاء الشارات الطافية على الهواتف الصغيرة لتفادي الازدحام */
+    }
+
+    /* شبكة الإحصائيات صفين منظمة */
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.8rem;
+        margin-top: 1.8rem;
+    }
+
+    .stat-card {
+        padding: 1rem;
+        border-radius: var(--radius-sm);
+    }
+
+    .stat-val {
+        font-size: 1.1rem;
+    }
+
+    .stat-label {
+        font-size: 0.78rem;
+    }
+
+    .stat-sub {
+        font-size: 0.7rem;
+    }
+
+    /* شريط الفلترة أفقي قابل للسحب باللمس */
+    .project-filters {
+        display: flex;
+        overflow-x: auto;
+        white-space: nowrap;
+        padding-bottom: 0.6rem;
+        margin-bottom: 1.5rem;
+        justify-content: flex-start;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .project-filters::-webkit-scrollbar {
+        display: none;
+    }
+
+    .filter-btn {
+        padding: 0.45rem 0.9rem;
+        font-size: 0.8rem;
+        flex-shrink: 0;
+    }
+
+    /* شبكة المشاريع والبطاقات */
+    .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+    }
+
+    .project-card {
+        padding: 1.4rem;
+    }
+
+    /* صندوق الإرشاد مبسط */
+    .add-project-hint {
+        padding: 1.2rem;
+        margin-top: 2rem;
+    }
+
+    .add-project-hint h4 {
+        font-size: 1rem;
+    }
+
+    .add-project-hint p {
+        font-size: 0.85rem;
+        line-height: 1.5;
+    }
+
+    /* المسيرة الأكاديمية على الهاتف */
+    .timeline::before {
+        right: 15px;
+    }
+
+    html[dir="ltr"] .timeline::before {
+        left: 15px;
+    }
+
+    .timeline-item, .timeline-item.right {
+        width: 100%;
+        padding-right: 2.2rem;
+        padding-left: 0;
+        margin-bottom: 1.8rem;
+    }
+
+    html[dir="rtl"] .timeline-item, html[dir="rtl"] .timeline-item.right {
+        padding-left: 2.2rem;
+        padding-right: 0;
+    }
+
+    .timeline-dot, html[dir="rtl"] .timeline-item.right .timeline-dot {
+        right: 6px;
+        left: auto;
+        width: 16px;
+        height: 16px;
+    }
+
+    html[dir="ltr"] .timeline-dot, html[dir="ltr"] .timeline-item.right .timeline-dot {
+        left: 6px;
+        right: auto;
+        width: 16px;
+        height: 16px;
+    }
+
+    .timeline-content {
+        padding: 1.2rem;
+    }
+
+    /* منصات التواصل والأزرار على الهاتف */
+    .social-channel-card {
+        padding: 0.8rem 1rem;
+    }
+
+    .channel-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 1.1rem;
+    }
+
+    .channel-info h5 {
+        font-size: 0.9rem;
+    }
+
+    .channel-info p {
+        font-size: 0.78rem;
+    }
+
+    .social-send-btn {
+        padding: 0.75rem 0.8rem;
+        font-size: 0.88rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 1rem;
+    }
+
+    .hero-title {
+        font-size: 1.7rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .badge-pill {
+        font-size: 0.7rem;
+        padding: 3px 8px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+    }
+
+    /* بطاقات التخصصات على الشاشات الصغيرة */
+    .skills-container {
+        grid-template-columns: 1fr;
+    }
+
+    .skill-category-card {
+        padding: 1.2rem;
+    }
+
+    .social-send-actions {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* تخفيف Canvas على الهاتف للأداء */
+@media (max-width: 768px) {
+    #neural-canvas {
+        opacity: 0.3;
+        pointer-events: none;
+    }
+
+    .hero {
+        min-height: auto;
+        padding-top: 5rem;
+        padding-bottom: 2rem;
     }
 }
