@@ -1636,7 +1636,7 @@ html, body {
 
     /* الهيرو سكشن للهاتف */
     .hero {
-        padding-top: 80px;
+        padding-top: 95px;
         min-height: auto;
     }
 
@@ -1838,7 +1838,7 @@ html, body {
 
     .hero {
         min-height: auto;
-        padding-top: 4.5rem;
+        padding-top: 95px;
         padding-bottom: 2rem;
     }
 }
