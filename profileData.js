@@ -20,7 +20,7 @@ const profileData = {
         departmentEn: "Department of Data Science",
         locationAr: "شبين الكوم، المنوفية، مصر",
         locationEn: "Shebin El-Kom, Menoufia, Egypt",
-        photo: "abdelhamid.jpg",
+        photo: "abdelhamid.png",
         statusBadgeAr: "🚀 طالب شغوف متفرغ للتعلم والمشاريع",
         statusBadgeEn: "🚀 Passionate Student & Data Enthusiast",
         bioAr: "أنا طالب بكلية الذكاء الاصطناعي بجامعة المنوفية (انضمام دفعة 2025)، متخصص في قسم علوم البيانات. أحترم قوة البيانات في اتخاذ القرارات الذكية وبناء نماذج تنبؤية متطورة. أركز حالياً على تعميق معرفتي بالتعلم الآلي (Machine Learning)، التعلم العميق (Deep Learning)، وتحليل البيانات الضخمة (Big Data Analytics). أسعى دائماً لتحويل المعرفة الأكاديمية إلى حلول برمجية عملية.",
