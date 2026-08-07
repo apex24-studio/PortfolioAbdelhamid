@@ -44,6 +44,9 @@
 html {
     scroll-behavior: smooth;
     font-size: 16px;
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
 }
 
 body {
@@ -54,6 +57,8 @@ body {
     overflow-x: hidden;
     position: relative;
     min-height: 100vh;
+    width: 100%;
+    max-width: 100vw;
 }
 
 /* خلفية النود العصبية التفاعلية */
@@ -309,6 +314,12 @@ section {
     grid-template-columns: 1.2fr 0.8fr;
     gap: 3.5rem;
     align-items: center;
+    min-width: 0;
+}
+
+.hero-text-content {
+    min-width: 0;
+    max-width: 100%;
 }
 
 .badge-pill {
@@ -324,6 +335,14 @@ section {
     font-weight: 700;
     margin-bottom: 1.5rem;
     backdrop-filter: blur(10px);
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.badge-pill span:not(.badge-pulse) {
+    white-space: normal;
+    word-break: break-word;
+    overflow-wrap: break-word;
 }
 
 .badge-pulse {
@@ -363,6 +382,13 @@ section {
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+#typingText {
+    word-break: break-word;
+    overflow-wrap: break-word;
 }
 
 .typing-cursor {
@@ -371,6 +397,7 @@ section {
     height: 1.3rem;
     background-color: var(--primary-cyan);
     animation: blink 0.8s infinite;
+    flex-shrink: 0;
 }
 
 @keyframes blink {
@@ -384,6 +411,9 @@ section {
     margin-bottom: 2.2rem;
     max-width: 620px;
     line-height: 1.8;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    box-sizing: border-box;
 }
 
 .hero-buttons {
@@ -1407,9 +1437,11 @@ footer p span {
    ========================================== */
 html, body {
     overflow-x: hidden;
+    width: 100%;
     max-width: 100vw;
 }
 
+/* التجاوب للشاشات المتوسطة والكبيرة الصغيرة */
 @media (max-width: 992px) {
     section {
         padding: 3.5rem 0;
@@ -1423,6 +1455,13 @@ html, body {
         grid-template-columns: 1fr;
         text-align: center;
         gap: 2rem;
+        min-width: 0;
+    }
+
+    .hero-text-content {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
     }
 
     .typing-container {
@@ -1432,6 +1471,8 @@ html, body {
     .hero-description {
         margin: 0 auto 1.5rem;
         font-size: 1rem;
+        width: 100%;
+        max-width: 100%;
     }
 
     .hero-buttons {
@@ -1448,14 +1489,24 @@ html, body {
     .about-grid, .contact-grid {
         grid-template-columns: 1fr;
         gap: 2rem;
+        min-width: 0;
     }
 
     .contact-info-card, .contact-form-card, .about-text-card {
         padding: 1.8rem;
+        min-width: 0;
     }
 }
 
+/* التجاوب للهواتف والأجهزة الذكية */
 @media (max-width: 768px) {
+    .container {
+        padding: 0 1.2rem;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
     /* تقليل المسافات الطولية لجعل الموقع سلس وقصير على الهواتف */
     section {
         padding: 2.5rem 0 !important;
@@ -1472,6 +1523,7 @@ html, body {
     .section-title {
         font-size: 1.6rem !important;
         margin-bottom: 0.5rem;
+        word-break: break-word;
     }
 
     .section-subtitle {
@@ -1479,12 +1531,38 @@ html, body {
     }
 
     /* شريط الهيدر والقائمة المتجاوبة */
+    .brand-logo {
+        gap: 0.5rem;
+        font-size: 1rem;
+        max-width: 55%;
+        min-width: 0;
+    }
+
+    .brand-text {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        min-width: 0;
+    }
+
+    .brand-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 1.1rem;
+        flex-shrink: 0;
+    }
+
+    .lang-btn {
+        padding: 0.35rem 0.65rem;
+        font-size: 0.8rem;
+    }
+
     .mobile-menu-btn {
         display: flex !important;
         align-items: center;
         justify-content: center;
-        width: 40px;
-        height: 40px;
+        width: 38px;
+        height: 38px;
         border-radius: 8px;
         background: rgba(255, 255, 255, 0.08);
         border: 1px solid var(--border-color);
@@ -1536,18 +1614,50 @@ html, body {
 
     /* الهيرو سكشن للهاتف */
     .hero {
-        padding-top: 90px;
+        padding-top: 85px;
         min-height: auto;
     }
 
     .badge-pill {
-        font-size: 0.75rem;
-        padding: 4px 10px;
+        font-size: 0.78rem;
+        padding: 0.4rem 0.8rem;
+        white-space: normal;
+        text-align: center;
+        line-height: 1.45;
+        border-radius: 20px;
+        margin-left: auto;
+        margin-right: auto;
+        max-width: 100%;
+        display: inline-flex;
+        justify-content: center;
     }
 
     .hero-title {
-        font-size: 1.9rem;
+        font-size: 1.8rem;
         line-height: 1.3;
+        word-break: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .typing-container {
+        font-size: 0.95rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        text-align: center;
+        max-width: 100%;
+        gap: 0.4rem;
+    }
+
+    .hero-description {
+        font-size: 0.95rem;
+        line-height: 1.7;
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto 1.5rem;
+        padding: 0 0.2rem;
+        text-align: center;
+        word-break: break-word;
+        overflow-wrap: break-word;
     }
 
     .floating-badge {
@@ -1559,15 +1669,18 @@ html, body {
         grid-template-columns: repeat(2, 1fr);
         gap: 0.8rem;
         margin-top: 1.8rem;
+        min-width: 0;
     }
 
     .stat-card {
         padding: 1rem;
         border-radius: var(--radius-sm);
+        min-width: 0;
     }
 
     .stat-val {
         font-size: 1.1rem;
+        word-break: break-word;
     }
 
     .stat-label {
@@ -1604,10 +1717,12 @@ html, body {
     .projects-grid {
         grid-template-columns: 1fr;
         gap: 1.2rem;
+        min-width: 0;
     }
 
     .project-card {
         padding: 1.4rem;
+        min-width: 0;
     }
 
     /* صندوق الإرشاد مبسط */
@@ -1687,15 +1802,26 @@ html, body {
         padding: 0.75rem 0.8rem;
         font-size: 0.88rem;
     }
+
+    #neural-canvas {
+        opacity: 0.3;
+        pointer-events: none;
+    }
+
+    .hero {
+        min-height: auto;
+        padding-top: 5rem;
+        padding-bottom: 2rem;
+    }
 }
 
 @media (max-width: 480px) {
     .container {
-        padding: 0 1rem;
+        padding: 0 0.8rem;
     }
 
     .hero-title {
-        font-size: 1.7rem;
+        font-size: 1.6rem;
     }
 
     .hero-buttons {
@@ -1709,38 +1835,22 @@ html, body {
     }
 
     .badge-pill {
-        font-size: 0.7rem;
-        padding: 3px 8px;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        max-width: 100%;
+        font-size: 0.73rem;
+        padding: 0.35rem 0.7rem;
     }
 
     /* بطاقات التخصصات على الشاشات الصغيرة */
     .skills-container {
         grid-template-columns: 1fr;
+        min-width: 0;
     }
 
     .skill-category-card {
         padding: 1.2rem;
+        min-width: 0;
     }
 
     .social-send-actions {
         grid-template-columns: 1fr;
-    }
-}
-
-/* تخفيف Canvas على الهاتف للأداء */
-@media (max-width: 768px) {
-    #neural-canvas {
-        opacity: 0.3;
-        pointer-events: none;
-    }
-
-    .hero {
-        min-height: auto;
-        padding-top: 5rem;
-        padding-bottom: 2rem;
     }
 }
