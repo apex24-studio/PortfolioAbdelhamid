@@ -1438,7 +1438,9 @@ footer p span {
 html, body {
     overflow-x: hidden;
     width: 100%;
-    max-width: 100vw;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
 }
 
 /* التجاوب للشاشات المتوسطة والكبيرة الصغيرة */
@@ -1459,13 +1461,20 @@ html, body {
     }
 
     .hero-text-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
         width: 100%;
         max-width: 100%;
         min-width: 0;
+        box-sizing: border-box;
     }
 
     .typing-container {
         justify-content: center;
+        width: 100%;
+        max-width: 100%;
     }
 
     .hero-description {
@@ -1473,6 +1482,7 @@ html, body {
         font-size: 1rem;
         width: 100%;
         max-width: 100%;
+        box-sizing: border-box;
     }
 
     .hero-buttons {
@@ -1501,7 +1511,7 @@ html, body {
 /* التجاوب للهواتف والأجهزة الذكية */
 @media (max-width: 768px) {
     .container {
-        padding: 0 1.2rem;
+        padding: 0 1rem;
         width: 100%;
         max-width: 100%;
         box-sizing: border-box;
@@ -1521,9 +1531,10 @@ html, body {
     }
 
     .section-title {
-        font-size: 1.6rem !important;
+        font-size: clamp(1.4rem, 5vw, 1.8rem) !important;
         margin-bottom: 0.5rem;
         word-break: break-word;
+        overflow-wrap: break-word;
     }
 
     .section-subtitle {
@@ -1532,9 +1543,9 @@ html, body {
 
     /* شريط الهيدر والقائمة المتجاوبة */
     .brand-logo {
-        gap: 0.5rem;
-        font-size: 1rem;
-        max-width: 55%;
+        gap: 0.4rem;
+        font-size: 0.95rem;
+        max-width: 50%;
         min-width: 0;
     }
 
@@ -1546,28 +1557,28 @@ html, body {
     }
 
     .brand-icon {
-        width: 36px;
-        height: 36px;
-        font-size: 1.1rem;
+        width: 34px;
+        height: 34px;
+        font-size: 1rem;
         flex-shrink: 0;
     }
 
     .lang-btn {
-        padding: 0.35rem 0.65rem;
-        font-size: 0.8rem;
+        padding: 0.3rem 0.6rem;
+        font-size: 0.78rem;
     }
 
     .mobile-menu-btn {
         display: flex !important;
         align-items: center;
         justify-content: center;
-        width: 38px;
-        height: 38px;
+        width: 36px;
+        height: 36px;
         border-radius: 8px;
         background: rgba(255, 255, 255, 0.08);
         border: 1px solid var(--border-color);
         color: var(--text-main);
-        font-size: 1.2rem;
+        font-size: 1.1rem;
         cursor: pointer;
     }
 
@@ -1614,12 +1625,12 @@ html, body {
 
     /* الهيرو سكشن للهاتف */
     .hero {
-        padding-top: 85px;
+        padding-top: 80px;
         min-height: auto;
     }
 
     .badge-pill {
-        font-size: 0.78rem;
+        font-size: clamp(0.72rem, 3.2vw, 0.8rem);
         padding: 0.4rem 0.8rem;
         white-space: normal;
         text-align: center;
@@ -1630,27 +1641,32 @@ html, body {
         max-width: 100%;
         display: inline-flex;
         justify-content: center;
+        box-sizing: border-box;
     }
 
     .hero-title {
-        font-size: 1.8rem;
+        font-size: clamp(1.45rem, 5.5vw, 1.85rem);
         line-height: 1.3;
         word-break: break-word;
         overflow-wrap: break-word;
+        width: 100%;
+        text-align: center;
     }
 
     .typing-container {
-        font-size: 0.95rem;
+        font-size: clamp(0.85rem, 3.8vw, 1.02rem);
         justify-content: center;
         flex-wrap: wrap;
         text-align: center;
         max-width: 100%;
+        width: 100%;
         gap: 0.4rem;
+        box-sizing: border-box;
     }
 
     .hero-description {
-        font-size: 0.95rem;
-        line-height: 1.7;
+        font-size: clamp(0.88rem, 3.5vw, 0.98rem);
+        line-height: 1.75;
         width: 100%;
         max-width: 100%;
         margin: 0 auto 1.5rem;
@@ -1658,10 +1674,11 @@ html, body {
         text-align: center;
         word-break: break-word;
         overflow-wrap: break-word;
+        box-sizing: border-box;
     }
 
     .floating-badge {
-        display: none; /* إخفاء الشارات الطافية على الهواتف الصغيرة لتفادي الازدحام */
+        display: none;
     }
 
     /* شبكة الإحصائيات صفين منظمة */
@@ -1673,22 +1690,22 @@ html, body {
     }
 
     .stat-card {
-        padding: 1rem;
+        padding: 0.9rem;
         border-radius: var(--radius-sm);
         min-width: 0;
     }
 
     .stat-val {
-        font-size: 1.1rem;
+        font-size: 1.05rem;
         word-break: break-word;
     }
 
     .stat-label {
-        font-size: 0.78rem;
+        font-size: 0.76rem;
     }
 
     .stat-sub {
-        font-size: 0.7rem;
+        font-size: 0.68rem;
     }
 
     /* شريط الفلترة أفقي قابل للسحب باللمس */
@@ -1810,18 +1827,18 @@ html, body {
 
     .hero {
         min-height: auto;
-        padding-top: 5rem;
+        padding-top: 4.5rem;
         padding-bottom: 2rem;
     }
 }
 
 @media (max-width: 480px) {
     .container {
-        padding: 0 0.8rem;
+        padding: 0 0.75rem;
     }
 
     .hero-title {
-        font-size: 1.6rem;
+        font-size: clamp(1.35rem, 5vw, 1.6rem);
     }
 
     .hero-buttons {
@@ -1835,11 +1852,10 @@ html, body {
     }
 
     .badge-pill {
-        font-size: 0.73rem;
-        padding: 0.35rem 0.7rem;
+        font-size: 0.72rem;
+        padding: 0.35rem 0.65rem;
     }
 
-    /* بطاقات التخصصات على الشاشات الصغيرة */
     .skills-container {
         grid-template-columns: 1fr;
         min-width: 0;
