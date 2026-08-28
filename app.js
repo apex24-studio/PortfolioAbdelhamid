@@ -9,6 +9,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // الحالة المحلية للغة (Default: Arabic)
     let currentLang = 'ar'; // 'ar' or 'en'
 
+    // تهيئة شاشة الأباجورة التفاعلية بالسحب
+    initPullCordLamp();
+
     // تهيئة ممر الخلفية التفاعلي (Neural Canvas)
     initNeuralCanvas();
 
@@ -429,3 +432,172 @@ function checkSkillBars() {
         }
     });
 }
+
+/* ====================================================================
+   6. المنطق التفاعلي لأباجورة حبل السحب (Pull-Cord Lamp Logic)
+   ==================================================================== */
+function initPullCordLamp() {
+    const introScreen = document.getElementById('lampIntroScreen');
+    const pullHandle = document.getElementById('pullHandle');
+    const cordPath = document.getElementById('cordPath');
+    const replayBtn = document.getElementById('lampReplayBtn');
+
+    if (!introScreen || !pullHandle || !cordPath) return;
+
+    // التحقق مما إذا كانت الأباجورة فتحت سابقاً في نفس الجلسة
+    const isUnlocked = sessionStorage.getItem('medo_lamp_unlocked') === 'true';
+    if (isUnlocked) {
+        introScreen.classList.add('unlocked');
+    } else {
+        document.body.style.overflow = 'hidden';
+    }
+
+    let isDragging = false;
+    let startY = 0;
+    let currentPullY = 0;
+    const initialHandleTop = 100;
+    const pullThreshold = 55;
+    const maxPull = 90;
+
+    // توليد صوت كليك ميكانيكي حقيقي بـ Web Audio API
+    function playSwitchClickSound() {
+        try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            const ctx = new AudioCtx();
+            if (ctx.state === 'suspended') ctx.resume();
+
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(1200, ctx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(250, ctx.currentTime + 0.05);
+
+            gain.gain.setValueAtTime(0.3, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.06);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+
+            osc.start(ctx.currentTime);
+            osc.stop(ctx.currentTime + 0.07);
+        } catch (e) {
+            // Audio API unsupported or blocked
+        }
+    }
+
+    // تحديث مسار الحبل الـ SVG وموقع المقبض
+    function updateCordPosition(pullY) {
+        const targetHandleTop = initialHandleTop + pullY;
+        pullHandle.style.top = `${targetHandleTop}px`;
+        
+        const ctrlX = 20 + (pullY * 0.12);
+        const endY = 20 + targetHandleTop;
+        cordPath.setAttribute('d', `M 20 0 Q ${ctrlX} ${endY / 2} 20 ${endY}`);
+    }
+
+    // إرجاع الحبل بمرونة (Elastic Spring Back)
+    function resetCord() {
+        let current = currentPullY;
+        const animateReset = () => {
+            current *= 0.72;
+            if (Math.abs(current) < 0.5) {
+                currentPullY = 0;
+                updateCordPosition(0);
+            } else {
+                updateCordPosition(current);
+                requestAnimationFrame(animateReset);
+            }
+        };
+        requestAnimationFrame(animateReset);
+    }
+
+    // تفعيل اشتعال المصباح وفتح الموقع
+    function igniteLampAndUnlock() {
+        playSwitchClickSound();
+        introScreen.classList.add('lit');
+        
+        pullHandle.style.transform = `translateX(-50%) scale(1.2)`;
+        setTimeout(() => {
+            pullHandle.style.transform = `translateX(-50%) scale(1)`;
+        }, 150);
+
+        setTimeout(() => {
+            introScreen.classList.add('unlocked');
+            document.body.style.overflow = '';
+            sessionStorage.setItem('medo_lamp_unlocked', 'true');
+        }, 650);
+    }
+
+    // الأحداث: بدء السحب
+    function startDrag(e) {
+        if (introScreen.classList.contains('unlocked')) return;
+        isDragging = true;
+        startY = e.touches ? e.touches[0].clientY : e.clientY;
+        pullHandle.style.transition = 'none';
+    }
+
+    // الأحداث: أثناء السحب
+    function moveDrag(e) {
+        if (!isDragging) return;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        const deltaY = clientY - startY;
+
+        if (deltaY > 0) {
+            currentPullY = Math.min(maxPull, Math.pow(deltaY, 0.88));
+            updateCordPosition(currentPullY);
+        } else {
+            currentPullY = 0;
+            updateCordPosition(0);
+        }
+    }
+
+    // الأحداث: إنهاء السحب
+    function endDrag() {
+        if (!isDragging) return;
+        isDragging = false;
+        pullHandle.style.transition = '';
+
+        if (currentPullY >= pullThreshold) {
+            igniteLampAndUnlock();
+        } else {
+            if (currentPullY < 8) {
+                // نقرة سريعة (Click/Tap): سحب تلقائي ممتع
+                let autoPull = 0;
+                const autoInterval = setInterval(() => {
+                    autoPull += 8;
+                    updateCordPosition(autoPull);
+                    if (autoPull >= pullThreshold) {
+                        clearInterval(autoInterval);
+                        igniteLampAndUnlock();
+                    }
+                }, 16);
+            } else {
+                resetCord();
+            }
+        }
+    }
+
+    // إضافة المستمعات للأحداث
+    pullHandle.addEventListener('mousedown', startDrag);
+    window.addEventListener('mousemove', moveDrag);
+    window.addEventListener('mouseup', endDrag);
+
+    pullHandle.addEventListener('touchstart', startDrag, { passive: true });
+    window.addEventListener('touchmove', moveDrag, { passive: true });
+    window.addEventListener('touchend', endDrag);
+    window.addEventListener('touchcancel', endDrag);
+
+    // زر إعادة التشغيل في الهيدر المتوهج
+    if (replayBtn) {
+        replayBtn.addEventListener('click', () => {
+            introScreen.classList.remove('unlocked');
+            introScreen.classList.remove('lit');
+            document.body.style.overflow = 'hidden';
+            currentPullY = 0;
+            updateCordPosition(0);
+        });
+    }
+}
+

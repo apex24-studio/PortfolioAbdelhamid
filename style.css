@@ -206,6 +206,45 @@ a:hover {
     color: var(--primary-cyan);
 }
 
+/* زر الهيدر المتوهج لإعادة تشغيل الأباجورة */
+.lamp-replay-btn {
+    background: linear-gradient(135deg, rgba(255, 183, 3, 0.25), rgba(0, 242, 254, 0.25));
+    border: 1.5px solid var(--accent-amber);
+    color: var(--accent-amber);
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 1.15rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-smooth);
+    box-shadow: 0 0 18px rgba(255, 183, 3, 0.5), 0 0 30px rgba(0, 242, 254, 0.3);
+    animation: lampBtnGlow 2.5s ease-in-out infinite alternate;
+    position: relative;
+    overflow: hidden;
+}
+
+@keyframes lampBtnGlow {
+    0% {
+        box-shadow: 0 0 12px rgba(255, 183, 3, 0.4), 0 0 20px rgba(0, 242, 254, 0.25);
+        border-color: var(--accent-amber);
+    }
+    100% {
+        box-shadow: 0 0 26px rgba(255, 183, 3, 0.85), 0 0 35px rgba(0, 242, 254, 0.6);
+        border-color: var(--primary-cyan);
+        color: var(--primary-cyan);
+    }
+}
+
+.lamp-replay-btn:hover {
+    transform: translateY(-2px) scale(1.08);
+    background: linear-gradient(135deg, var(--accent-amber), var(--primary-cyan));
+    color: #000;
+    box-shadow: 0 0 35px rgba(255, 183, 3, 0.95), 0 0 50px rgba(0, 242, 254, 0.8);
+}
+
 .mobile-menu-btn {
     display: none;
     background: none;
@@ -213,6 +252,280 @@ a:hover {
     color: var(--text-main);
     font-size: 1.5rem;
     cursor: pointer;
+}
+
+/* ====================================================================
+   شاشة الأباجورة التفاعلية بالسحب (Pull-Cord Lamp Landing Screen)
+   ==================================================================== */
+.lamp-intro-screen {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #05070a;
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.8s ease;
+}
+
+.lamp-intro-screen.unlocked {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* خلفية التوهج والهالة الضوئية */
+.lamp-bg-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 120px, rgba(0, 242, 254, 0.12) 0%, rgba(5, 7, 10, 0.95) 70%);
+    pointer-events: none;
+    transition: background 0.6s ease;
+}
+
+.lamp-intro-screen.lit .lamp-bg-glow {
+    background: radial-gradient(circle at 50% 120px, rgba(255, 183, 3, 0.45) 0%, rgba(0, 242, 254, 0.25) 45%, rgba(7, 9, 14, 0.85) 90%);
+}
+
+/* مخروط الإضاءة المشع من الأباجورة */
+.lamp-light-cone {
+    position: absolute;
+    top: 90px;
+    left: 50%;
+    transform: translateX(-50%) scale(0.1);
+    width: 120vw;
+    height: 120vh;
+    background: conic-gradient(from 150deg at 50% 0%, transparent 0deg, rgba(255, 215, 0, 0.25) 30deg, rgba(0, 242, 254, 0.3) 60deg, transparent 90deg);
+    border-radius: 50%;
+    opacity: 0;
+    filter: blur(20px);
+    pointer-events: none;
+    transition: transform 0.8s cubic-bezier(0.1, 0.8, 0.2, 1), opacity 0.5s ease;
+}
+
+.lamp-intro-screen.lit .lamp-light-cone {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.6);
+}
+
+/* مسرح المصباح المعلق */
+.lamp-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    top: 0;
+    z-index: 2;
+}
+
+/* السلك المعلق */
+.lamp-wire {
+    width: 3px;
+    height: clamp(40px, 10vh, 90px);
+    background: linear-gradient(180deg, #1e293b 0%, #475569 100%);
+    box-shadow: 0 0 5px rgba(0,0,0,0.8);
+}
+
+/* هيكل الأباجورة */
+.lamp-fixture {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.lamp-cap {
+    width: 28px;
+    height: 12px;
+    background: linear-gradient(90deg, #334155, #64748b, #334155);
+    border-radius: 4px 4px 0 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.6);
+}
+
+.lamp-shade {
+    position: relative;
+    width: 140px;
+    height: 80px;
+    background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+    clip-path: polygon(25% 0%, 75% 0%, 100% 100%, 0% 100%);
+    border-bottom: 3px solid var(--accent-amber);
+    box-shadow: inset 0 2px 8px rgba(255,255,255,0.1);
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.lamp-shade-inner {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 12px;
+    background: linear-gradient(90deg, rgba(255, 183, 3, 0.4), rgba(0, 242, 254, 0.5), rgba(255, 183, 3, 0.4));
+    box-shadow: 0 0 15px rgba(255, 183, 3, 0.5);
+}
+
+.lamp-bulb {
+    position: absolute;
+    bottom: -15px;
+    width: 32px;
+    height: 32px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    transition: all 0.4s ease;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+}
+
+.lamp-intro-screen.lit .lamp-bulb {
+    background: #fff;
+    border-color: var(--accent-amber);
+    box-shadow: 0 0 35px #ffb703, 0 0 70px #00f2fe, 0 0 120px #ffffff;
+    animation: bulbPulse 1.5s infinite alternate;
+}
+
+@keyframes bulbPulse {
+    0% { box-shadow: 0 0 30px #ffb703, 0 0 60px #00f2fe; }
+    100% { box-shadow: 0 0 45px #ffb703, 0 0 90px #00f2fe, 0 0 140px #ffffff; }
+}
+
+/* حبل السحب */
+.pull-cord-container {
+    position: relative;
+    width: 40px;
+    height: 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.cord-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.pull-handle {
+    position: absolute;
+    top: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 36px;
+    height: 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+    cursor: -webkit-grab;
+    z-index: 10;
+    transition: transform 0.05s linear;
+}
+
+.pull-handle:active {
+    cursor: grabbing;
+    cursor: -webkit-grabbing;
+}
+
+.handle-bead {
+    width: 10px;
+    height: 10px;
+    background: linear-gradient(135deg, var(--primary-cyan), var(--primary-blue));
+    border-radius: 50%;
+    margin-bottom: 2px;
+    box-shadow: 0 0 8px var(--primary-cyan);
+}
+
+.handle-ring {
+    width: 22px;
+    height: 22px;
+    border: 3px solid var(--accent-amber);
+    border-radius: 50%;
+    background: rgba(15, 23, 42, 0.9);
+    box-shadow: 0 0 12px rgba(255, 183, 3, 0.6);
+    transition: all 0.3s ease;
+}
+
+.handle-glow {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 242, 254, 0.4) 0%, transparent 70%);
+    animation: handleGlowPulse 1.8s infinite ease-in-out;
+}
+
+@keyframes handleGlowPulse {
+    0%, 100% { transform: scale(0.9); opacity: 0.5; }
+    50% { transform: scale(1.3); opacity: 1; }
+}
+
+.pull-handle:hover .handle-ring {
+    transform: scale(1.15);
+    border-color: var(--primary-cyan);
+    box-shadow: 0 0 20px var(--primary-cyan);
+}
+
+/* مربع الإرشاد والتلميح */
+.lamp-hint-box {
+    margin-top: auto;
+    margin-bottom: clamp(2rem, 8vh, 5rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    z-index: 5;
+    text-align: center;
+    padding: 0 1rem;
+    transition: opacity 0.4s ease;
+}
+
+.hint-badge-pill {
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid var(--border-glow);
+    padding: 0.65rem 1.4rem;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: clamp(0.9rem, 3vw, 1.1rem);
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    box-shadow: 0 0 20px rgba(0, 242, 254, 0.25);
+    backdrop-filter: blur(10px);
+    animation: badgeFloat 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes badgeFloat {
+    0% { transform: translateY(0); box-shadow: 0 0 15px rgba(0, 242, 254, 0.2); }
+    100% { transform: translateY(-6px); box-shadow: 0 0 28px rgba(0, 242, 254, 0.5); }
+}
+
+.pulse-icon {
+    color: var(--accent-amber);
+    animation: pulseIcon 1.2s infinite;
+}
+
+@keyframes pulseIcon {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.25); color: var(--primary-cyan); }
+}
+
+.hint-subtext {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-family: var(--font-en);
+    letter-spacing: 0.5px;
 }
 
 /* الحاوية المركزية للوظائف */
@@ -1913,4 +2226,19 @@ html, body {
     .social-send-actions {
         grid-template-columns: 1fr;
     }
+
+    .nav-actions {
+        gap: 0.5rem;
+    }
+
+    .lamp-replay-btn {
+        width: 35px;
+        height: 35px;
+        font-size: 1rem;
+    }
+
+    .lamp-stage {
+        transform: scale(0.95);
+    }
 }
+

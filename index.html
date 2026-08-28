@@ -23,6 +23,49 @@
 </head>
 <body>
 
+    <!-- شاشة الأباجورة التفاعلية بالسحب قبل فتح الموقع -->
+    <div id="lampIntroScreen" class="lamp-intro-screen">
+        <!-- تراكب الإضاءة النيون العميقة -->
+        <div class="lamp-bg-glow" id="lampBgGlow"></div>
+        <div class="lamp-light-cone" id="lampLightCone"></div>
+
+        <div class="lamp-stage">
+            <!-- السلك العلوي المعلق من الشاشة -->
+            <div class="lamp-wire"></div>
+            
+            <!-- هيكل الأباجورة الديكوري -->
+            <div class="lamp-fixture">
+                <div class="lamp-cap"></div>
+                <div class="lamp-shade">
+                    <div class="lamp-shade-inner"></div>
+                    <div class="lamp-bulb" id="lampBulb"></div>
+                </div>
+            </div>
+            
+            <!-- حبل السحب التفاعلي -->
+            <div class="pull-cord-container" id="pullCordContainer">
+                <svg class="cord-svg" id="cordSvg" viewBox="0 0 40 140">
+                    <path id="cordPath" d="M 20 0 Q 20 60 20 120" stroke="rgba(255, 255, 255, 0.75)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                </svg>
+                
+                <div class="pull-handle" id="pullHandle" role="button" aria-label="شد الحبل لإضاءة الموقع">
+                    <div class="handle-bead"></div>
+                    <div class="handle-ring"></div>
+                    <div class="handle-glow"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- مربع التعليمات التفاعلي -->
+        <div class="lamp-hint-box" id="lampHintBox">
+            <div class="hint-badge-pill">
+                <i class="fas fa-hand-pointer pulse-icon"></i>
+                <span id="lampHintText">شد الحبل لأسفل لإضاءة الموقع 💡</span>
+            </div>
+            <p class="hint-subtext" id="lampHintSubtext">Pull the cord down to light up the site</p>
+        </div>
+    </div>
+
     <!-- خلفية النود العصبية التفاعلية -->
     <canvas id="neural-canvas"></canvas>
 
@@ -47,6 +90,9 @@
             </ul>
 
             <div class="nav-actions">
+                <button id="lampReplayBtn" class="lamp-replay-btn" title="إعادة إطفاء/تشغيل الأباجورة Toggle Lamp">
+                    <i class="fas fa-lightbulb"></i>
+                </button>
                 <button id="langToggleBtn" class="lang-btn" title="تغيير اللغة Switch Language">
                     <i class="fas fa-globe"></i>
                     <span class="lang-text">English</span>
