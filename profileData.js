@@ -1,12 +1,11 @@
 /**
  * ====================================================================
  * ملف البيانات الرئيسي للبورتفوليو الشخصي - Abdelhamid Elsayed
- * Personal Portfolio Data Configuration
+ * Personal Portfolio Data Configuration (Bilingual AR / EN)
  * ====================================================================
  */
 
 const profileData = {
-    // البيانات الشخصية الأكاديمية (الاسم دائماً باللغة الإنجليزية بناءً على طلبك)
     personalInfo: {
         nameAr: "Abdelhamid Elsayed",
         nameEn: "Abdelhamid Elsayed",
@@ -21,193 +20,321 @@ const profileData = {
         locationAr: "شبين الكوم، المنوفية، مصر",
         locationEn: "Shebin El-Kom, Menoufia, Egypt",
         photo: "abdelhamid.png",
-        statusBadgeAr: "🚀 طالب شغوف متفرغ للتعلم والمشاريع",
-        statusBadgeEn: "🚀 Passionate Student & Data Enthusiast",
-        bioAr: "أنا طالب بكلية الذكاء الاصطناعي بجامعة المنوفية (انضمام دفعة 2025)، متخصص في قسم علوم البيانات. أحترم قوة البيانات في اتخاذ القرارات الذكية وبناء نماذج تنبؤية متطورة. أركز حالياً على تعميق معرفتي بالتعلم الآلي (Machine Learning)، التعلم العميق (Deep Learning)، وتحليل البيانات الضخمة (Big Data Analytics). أسعى دائماً لتحويل المعرفة الأكاديمية إلى حلول برمجية عملية.",
-        bioEn: "I am a Data Science student at the Faculty of Artificial Intelligence, Menoufia University (Class of 2025). I strongly believe in the power of data to drive intelligent decision-making and build advanced predictive models. Currently, I am deepening my expertise in Machine Learning, Deep Learning, and Big Data Analytics, aiming to bridge academic knowledge with real-world applications.",
+        bioAr: "طالب بكلية الذكاء الاصطناعي بجامعة المنوفية (دفعة 2025) في قسم علوم البيانات. أؤمن بقوة البيانات في اتخاذ القرارات الذكية وبناء نماذج تنبؤية متطورة، وأركز حالياً على تعميق معرفتي بالتعلم الآلي، التعلم العميق، وتحليل البيانات لتحويل المعرفة الأكاديمية إلى تطبيقات عملية.",
+        bioEn: "Data Science student at the Faculty of Artificial Intelligence, Menoufia University (Class of 2025). Focused on transforming complex datasets into predictive models and intelligent systems through Machine Learning, Deep Learning, and practical Python engineering.",
         typingTextsAr: [
-            "طالب علوم بيانات | Data Science Student",
-            "مهتم بالتعلم الآلي | Machine Learning Enthusiast",
-            "مطوّر نماذج ذكاء اصطناعي | AI Model Developer",
-            "محلل بيانات مستقبلًا | Future Data Analyst"
+            "طالب علوم بيانات — جامعة المنوفية",
+            "مهتم بالتعلم الآلي والذكاء الاصطناعي",
+            "تطوير النماذج التنبؤية ببايثون",
+            "تحليل واستكشاف البيانات الضخمة"
         ],
         typingTextsEn: [
-            "Data Science Student @ Menoufia Univ",
-            "Machine Learning Enthusiast",
-            "Future AI & Data Scientist",
-            "Python & Predictive Analytics Developer"
+            "Data Science Student @ Menoufia University",
+            "Machine Learning & Predictive Modeling",
+            "Exploratory Data Analysis with Python",
+            "Deep Learning & AI Systems Enthusiast"
         ]
     },
 
-    // إحصائيات سريعة
+    ui: {
+        ar: {
+            nav: {
+                hero: "الرئيسية",
+                about: "نبذة عني",
+                skills: "المهارات",
+                projects: "المشاريع",
+                timeline: "المسيرة",
+                contact: "تواصل معي"
+            },
+            hero: {
+                greeting: "مرحباً، أنا",
+                ctaPrimary: "استكشف المشاريع",
+                ctaSecondary: "تواصل معي",
+                badgeTopTitle: "جامعة المنوفية",
+                badgeTopSub: "علوم البيانات • 2025",
+                badgeBottomTitle: "الذكاء الاصطناعي",
+                badgeBottomSub: "ML & Data Science"
+            },
+            about: {
+                tag: "نظرة شاملة",
+                title: "البنية الأكاديمية والاهتمامات",
+                subtitle: "توازن بين الأساس الرياضي والإحصائي في كلية الذكاء الاصطناعي والتطبيق البرمجي العملي.",
+                storyTitle: "رحلتي في كلية الذكاء الاصطناعي",
+                pills: ["تحليل البيانات (EDA)", "الخوارزميات التنبؤية", "بايثون وهياكل البيانات"]
+            },
+            skills: {
+                tag: "المواصفات التقنية",
+                title: "المهارات والأدوات البرمجية",
+                subtitle: "حزمة التقنيات والمكتبات التي أستخدمها في بناء النماذج وتحليل البيانات."
+            },
+            projects: {
+                tag: "معرض الأعمال",
+                title: "مشاريع علوم البيانات والذكاء الاصطناعي",
+                subtitle: "مجموعة من المشاريع التطبيقية المصممة وفق منهجيات تحليل البيانات والتعلم الآلي.",
+                filters: {
+                    all: "الكل",
+                    ml: "التعلم الآلي",
+                    analytics: "تحليل البيانات",
+                    nlp: "معالجة اللغات",
+                    vision: "الرؤية الحاسوبية"
+                }
+            },
+            timeline: {
+                tag: "المسار الأكاديمي",
+                title: "محطات التطور والنمو",
+                subtitle: "من الالتحاق بكلية الذكاء الاصطناعي بجامعة المنوفية نحو بناء حلول واقعية."
+            },
+            contact: {
+                tag: "التواصل المباشر",
+                title: "لنبدأ محادثة",
+                subtitle: "متاح دائماً للنقاش حول مشاريع علوم البيانات والتعاون التقني عبر المنصات الرسمية.",
+                channelsTitle: "المنصات الرسمية",
+                universityLabel: "الجامعة والكلية",
+                universityValue: "جامعة المنوفية — كلية الذكاء الاصطناعي (قسم علوم البيانات • دفعة 2025)",
+                formTitle: "أرسل رسالة مباشرة",
+                formSubtitle: "اكتب رسالتك واختر المنصة المناسبة لفتح المحادثة فوراً.",
+                nameLabel: "الاسم",
+                namePlaceholder: "اكتب اسمك هنا",
+                msgLabel: "الرسالة",
+                msgPlaceholder: "اكتب تفاصيل رسالتك أو استفسارك...",
+                waBtn: "واتساب",
+                tgBtn: "تليجرام",
+                fbBtn: "فيسبوك",
+                instaBtn: "إنستغرام"
+            },
+            footer: "جميع الحقوق محفوظة © 2026 Abdelhamid Elsayed — كلية الذكاء الاصطناعي، جامعة المنوفية."
+        },
+        en: {
+            nav: {
+                hero: "Overview",
+                about: "About",
+                skills: "Skills",
+                projects: "Projects",
+                timeline: "Journey",
+                contact: "Contact"
+            },
+            hero: {
+                greeting: "Hello, I'm",
+                ctaPrimary: "Explore Projects",
+                ctaSecondary: "Get in Touch",
+                badgeTopTitle: "Menoufia Univ.",
+                badgeTopSub: "Data Science • 2025",
+                badgeBottomTitle: "Artificial Intelligence",
+                badgeBottomSub: "ML & Data Science"
+            },
+            about: {
+                tag: "Overview",
+                title: "Academic Identity & Focus",
+                subtitle: "Combining mathematical foundations at the Faculty of AI with hands-on software engineering.",
+                storyTitle: "My Journey in Artificial Intelligence",
+                pills: ["Exploratory Data Analysis", "Predictive Algorithms", "Python & Data Structures"]
+            },
+            skills: {
+                tag: "Tech Specs",
+                title: "Skills & Engineering Stack",
+                subtitle: "Core languages, libraries, and platforms I work with regularly to model and analyze data."
+            },
+            projects: {
+                tag: "Showcase",
+                title: "Data Science & AI Projects",
+                subtitle: "Applied models and analytical pipelines currently under active development.",
+                filters: {
+                    all: "All",
+                    ml: "Machine Learning",
+                    analytics: "Analytics",
+                    nlp: "NLP",
+                    vision: "Vision"
+                }
+            },
+            timeline: {
+                tag: "Roadmap",
+                title: "Academic Journey",
+                subtitle: "Milestones at the Faculty of Artificial Intelligence, Menoufia University (Class of 2025)."
+            },
+            contact: {
+                tag: "Connect",
+                title: "Get in Touch",
+                subtitle: "Open to conversations around Data Science, AI research, and collaborative projects.",
+                channelsTitle: "Official Channels",
+                universityLabel: "University & Faculty",
+                universityValue: "Menoufia University — Faculty of AI (Data Science • Class of 2025)",
+                formTitle: "Quick Message",
+                formSubtitle: "Compose your message below and launch a direct chat on your preferred platform.",
+                nameLabel: "Your Name",
+                namePlaceholder: "Enter your name",
+                msgLabel: "Message",
+                msgPlaceholder: "Write your message or project inquiry...",
+                waBtn: "WhatsApp",
+                tgBtn: "Telegram",
+                fbBtn: "Facebook",
+                instaBtn: "Instagram"
+            },
+            footer: "Copyright © 2026 Abdelhamid Elsayed — Faculty of Artificial Intelligence, Menoufia University."
+        }
+    },
+
     stats: [
-        { labelAr: "التخصص الأكاديمي", labelEn: "Academic Track", value: "علوم البيانات", sub: "Data Science" },
-        { labelAr: "الجامعة والكلية", labelEn: "Faculty & Univ", value: "ذكاء اصطناعي - المنوفية", sub: "Menoufia University" },
-        { labelAr: "سنة الانضمام", labelEn: "Enrolled Year", value: "دفعة 2025", sub: "Class of 2025" },
-        { labelAr: "حالة المشاريع", labelEn: "Projects Status", value: "قيد البناء والتطوير", sub: "Building Core Portfolio" }
+        { labelAr: "التخصص الأكاديمي", labelEn: "Academic Track", valueAr: "علوم البيانات", valueEn: "Data Science", sub: "AI Faculty" },
+        { labelAr: "الجامعة", labelEn: "University", valueAr: "جامعة المنوفية", valueEn: "Menoufia Univ.", sub: "Egypt" },
+        { labelAr: "سنة الانضمام", labelEn: "Enrollment", valueAr: "دفعة 2025", valueEn: "Class of 2025", sub: "Undergraduate" },
+        { labelAr: "حالة المشاريع", labelEn: "Portfolio Status", valueAr: "قيد التطوير", valueEn: "In Progress", sub: "Core AI Builds" }
     ],
 
-    // مجالات الاهتمام والتخصص (Focus Areas)
     focusAreas: [
         {
             icon: "fa-brain",
             titleAr: "التعلم الآلي (Machine Learning)",
             titleEn: "Machine Learning",
-            descAr: "دراسة وتطبيق الخوارزميات التنبؤية والتصنيف والتجميع مثل Regression, Decision Trees, SVM, و Random Forests.",
+            descAr: "بناء وتقييم الخوارزميات التنبؤية والتصنيف والتجميع مثل Regression و Decision Trees و Random Forests.",
             descEn: "Building predictive algorithms, classification, and clustering models including Regression, Decision Trees, and Random Forests."
         },
         {
             icon: "fa-chart-pie",
             titleAr: "تحليل البيانات واستكشافها (EDA)",
             titleEn: "Exploratory Data Analysis",
-            descAr: "تنظيف البيانات، معالجة القيم المفقودة، واستخراج الأنماط والرؤى باستخدام Pandas و NumPy و Matplotlib.",
-            descEn: "Data cleaning, missing value handling, and discovering deep patterns using Pandas, NumPy, Seaborn, and Matplotlib."
+            descAr: "تنظيف البيانات ومعالجة القيم المفقودة واستخراج الأنماط والرؤى باستخدام Pandas و NumPy و Matplotlib.",
+            descEn: "Data cleaning, missing-value handling, and discovering deep patterns using Pandas, NumPy, Seaborn, and Matplotlib."
         },
         {
             icon: "fa-network-wired",
             titleAr: "التعلم العميق (Deep Learning)",
             titleEn: "Deep Learning",
-            descAr: "التعرف على الشبكات العصبيات الاصطناعية (Neural Networks) ومعالجة الصور واللغة باستخدام PyTorch و TensorFlow.",
+            descAr: "دراسة الشبكات العصبية الاصطناعية ومعالجة الصور واللغات الطبيعية باستخدام PyTorch و TensorFlow.",
             descEn: "Understanding Artificial Neural Networks, Computer Vision, and NLP concepts with PyTorch & TensorFlow."
         },
         {
             icon: "fa-database",
-            titleAr: "قواعد البيانات واختبارها (SQL & Big Data)",
-            titleEn: "Databases & Big Data",
-            descAr: "كتابة الاستعلامات المعقدة لاستخراج البيانات وتنظيمها واستعراض العلاقات الممتدة.",
-            descEn: "Writing complex SQL queries to query, aggregate, and structure datasets efficiently for analytics."
+            titleAr: "قواعد البيانات (SQL & Big Data)",
+            titleEn: "Databases & SQL",
+            descAr: "كتابة استعلامات متقدمة لاستخراج البيانات وتنظيمها وبناء علاقات فعالة للتحليل.",
+            descEn: "Writing structured SQL queries to aggregate, join, and organize datasets efficiently for analytics."
         }
     ],
 
-    // المهارات والتقنيات (Skills & Technologies)
     skillCategories: [
         {
             categoryAr: "لغات البرمجة والبيانات",
-            categoryEn: "Languages & Core Tools",
+            categoryEn: "Languages & Core",
+            icon: "fa-code",
             skills: [
                 { name: "Python", level: 88, icon: "fab fa-python", color: "#3776ab" },
-                { name: "SQL", level: 80, icon: "fas fa-database", color: "#f29111" },
-                { name: "C++", level: 75, icon: "fas fa-code", color: "#00599c" },
-                { name: "HTML / CSS / JS", level: 70, icon: "fab fa-html5", color: "#e34f26" }
+                { name: "SQL", level: 80, icon: "fas fa-database", color: "#2997ff" },
+                { name: "C++", level: 75, icon: "fas fa-terminal", color: "#64d2ff" },
+                { name: "HTML / CSS / JS", level: 70, icon: "fab fa-html5", color: "#ff9f0a" }
             ]
         },
         {
-            categoryAr: "مكتبات وأطر عمل علوم البيانات",
-            categoryEn: "Data Science Libraries",
+            categoryAr: "مكتبات علوم البيانات",
+            categoryEn: "Data Science Stack",
+            icon: "fa-layer-group",
             skills: [
-                { name: "Pandas", level: 85, icon: "fas fa-table", color: "#150458" },
-                { name: "NumPy", level: 85, icon: "fas fa-calculator", color: "#4d77cf" },
-                { name: "Scikit-Learn", level: 78, icon: "fas fa-robot", color: "#f7931e" },
-                { name: "Matplotlib & Seaborn", level: 82, icon: "fas fa-chart-line", color: "#1192e8" }
+                { name: "Pandas", level: 85, icon: "fas fa-table", color: "#64d2ff" },
+                { name: "NumPy", level: 85, icon: "fas fa-calculator", color: "#2997ff" },
+                { name: "Scikit-Learn", level: 78, icon: "fas fa-robot", color: "#bf5af2" },
+                { name: "Matplotlib & Seaborn", level: 82, icon: "fas fa-chart-line", color: "#30d158" }
             ]
         },
         {
-            categoryAr: "مفاهيم الذكاء الاصطناعي وأدوات التطوير",
-            categoryEn: "AI Concepts & Tools",
+            categoryAr: "أدوات الذكاء الاصطناعي",
+            categoryEn: "Workflow & Tools",
+            icon: "fa-toolbox",
             skills: [
-                { name: "Git & GitHub", level: 80, icon: "fab fa-github", color: "#f05032" },
-                { name: "Jupyter Notebooks", level: 90, icon: "fas fa-book-open", color: "#f37626" },
+                { name: "Git & GitHub", level: 80, icon: "fab fa-github", color: "#f5f5f7" },
+                { name: "Jupyter Notebooks", level: 90, icon: "fas fa-book-open", color: "#ff9f0a" },
                 { name: "Kaggle", level: 75, icon: "fab fa-kaggle", color: "#20beff" },
-                { name: "Data Cleaning & Preprocessing", level: 85, icon: "fas fa-broom", color: "#00f5d4" }
+                { name: "Data Preprocessing", level: 85, icon: "fas fa-sliders-h", color: "#30d158" }
             ]
         }
     ],
 
-    // المسيرة الأكاديمية (تم تحديث سنة الانضمام لعام 2025)
     academicJourney: [
         {
             yearAr: "2025 - الحاضر",
             yearEn: "2025 - Present",
-            titleAr: "الالتحاق بكلية الذكاء الاصطناعي - جامعة المنوفية",
-            titleEn: "Enrolled at Faculty of Artificial Intelligence, Menoufia Univ.",
-            descAr: "الانضمام رسميًا لدفعة 2025 بقسم علوم البيانات، والتفرغ الكامل لتلقي العلوم الأكاديمية في الرياضيات، الإحصاء، وخوارزميات البرمجة.",
-            descEn: "Officially joined Class of 2025 in Data Science Dept, focusing on Mathematics, Statistics, Algorithms, and Data Structures.",
+            titleAr: "الالتحاق بكلية الذكاء الاصطناعي — جامعة المنوفية",
+            titleEn: "Faculty of Artificial Intelligence — Menoufia University",
+            descAr: "الانضمام لدفعة 2025 بقسم علوم البيانات، والتركيز على الرياضيات، الإحصاء، الخوارزميات، وهياكل البيانات.",
+            descEn: "Joined Class of 2025 in the Data Science Department, focusing on Mathematics, Statistics, Algorithms, and Data Structures.",
             badgeAr: "دفعة 2025",
             badgeEn: "Class of 2025"
         },
         {
             yearAr: "المرحلة الحالية",
             yearEn: "Current Stage",
-            titleAr: "بناء الحصيلة المفهومية والتطبيقية في الذكاء الاصطناعي",
-            titleEn: "Building Core Practical AI & ML Foundations",
-            descAr: "العمل على المشاريع التطبيقية المصغرة، التدرب على منصة Kaggle، وتطوير المهارات البرمجية بلغة بايثون وقواعد البيانات SQL.",
-            descEn: "Working on mini data science projects, solving Kaggle datasets, and honing Python & SQL querying skills.",
-            badgeAr: "تطوير مهارات",
+            titleAr: "بناء الحصيلة التطبيقية في الذكاء الاصطناعي",
+            titleEn: "Building Practical AI & ML Foundations",
+            descAr: "العمل على مشاريع تحليل بيانات مصغرة، التدرب على مجموعات بيانات Kaggle، وتطوير مهارات بايثون و SQL.",
+            descEn: "Working on applied mini data-science projects, exploring Kaggle datasets, and refining Python & SQL workflows.",
+            badgeAr: "تطوير عملي",
             badgeEn: "Skill Building"
         },
         {
             yearAr: "الخطط المستقبلية",
             yearEn: "Future Goals",
-            titleAr: "إنجاز مشاريع تخرج متميزة والتدريب الميداني",
+            titleAr: "مشاريع التخرج والتدريب الميداني",
             titleEn: "Graduation Projects & Industry Internships",
-            descAr: "المشاركة في مسابقات تحليل البيانات، وبناء مشاريع تخرج ذات أثر عملي في حل المشكلات الواقعية باستخدام الذكاء الاصطناعي.",
-            descEn: "Participating in Data Competitions and building real-world AI impact projects for graduation.",
-            badgeAr: "رؤية مستقبلية",
+            descAr: "المشاركة في مسابقات تحليل البيانات وبناء مشاريع ذات أثر عملي لحل مشكلات واقعية بالذكاء الاصطناعي.",
+            descEn: "Competing in data challenges and engineering real-world AI impact projects for graduation and industry.",
+            badgeAr: "رؤية 2026+",
             badgeEn: "Future Vision"
         }
     ],
 
-    // المشاريع النموذجية
     projects: [
         {
             id: 1,
-            titleAr: "نموذج التنبؤ بإلغاء اشتراك العملاء (Customer Churn Prediction)",
+            titleAr: "نموذج التنبؤ بإلغاء اشتراك العملاء",
             titleEn: "Customer Churn Prediction Model",
             category: "ml",
-            statusAr: "💡 مشروع قادم قريبًا",
-            statusEn: "💡 Upcoming Project",
-            descAr: "نموذج تعلم آلي يهدف إلى تحليل بيانات العملاء التاريخية والتنبؤ باحتمالية مغادرتهم للخدمة باستخدام خوارزميات التصنيف (Random Forest / XGBoost).",
-            descEn: "A machine learning classification model predicting customer retention and churn probabilities using XGBoost and Logistic Regression.",
-            tags: ["Python", "Scikit-Learn", "Pandas", "Random Forest"],
+            statusAr: "قيد التطوير",
+            statusEn: "Upcoming",
+            descAr: "نموذج تعلم آلي يحلل بيانات العملاء التاريخية ويتنبأ باحتمالية المغادرة باستخدام Random Forest و XGBoost.",
+            descEn: "Machine learning classification pipeline predicting customer retention and churn probabilities using XGBoost and Random Forest.",
+            tags: ["Python", "Scikit-Learn", "Pandas", "XGBoost"],
             githubUrl: "#",
-            demoUrl: "#",
-            featured: true
+            demoUrl: "#"
         },
         {
             id: 2,
-            titleAr: "لوحة تحكم استكشافية وتحليل بيانات مبيعات (Sales EDA Dashboard)",
-            titleEn: "Interactive Sales Data Analytics Dashboard",
+            titleAr: "لوحة تحكم استكشافية لتحليل المبيعات",
+            titleEn: "Interactive Sales EDA Dashboard",
             category: "analytics",
-            statusAr: "📊 مشروع قادم قريبًا",
-            statusEn: "📊 Upcoming Project",
-            descAr: "مشروع تحليل بيانات استكشافي شامل يحلل أنماط المبيعات وتفضيلات المستهلكين ويقدم رسوم بيانية تفاعلية متقدمة.",
-            descEn: "Exploratory Data Analysis project uncovering retail sales trends, revenue insights, and interactive KPI visualizations.",
+            statusAr: "قيد التطوير",
+            statusEn: "Upcoming",
+            descAr: "تحليل استكشافي شامل لأنماط المبيعات وسلوك المستهلكين مع رسوم بيانية تفاعلية ومؤشرات أداء واضحة.",
+            descEn: "Comprehensive exploratory data analysis uncovering retail sales trends, revenue drivers, and KPI visualizations.",
             tags: ["Python", "Pandas", "Matplotlib", "Seaborn"],
             githubUrl: "#",
-            demoUrl: "#",
-            featured: true
+            demoUrl: "#"
         },
         {
             id: 3,
-            titleAr: "محلل المشاعر في النصوص (NLP Text Sentiment Analyzer)",
-            titleEn: "NLP Text Sentiment Analysis System",
+            titleAr: "نظام تحليل المشاعر في النصوص",
+            titleEn: "NLP Text Sentiment Analyzer",
             category: "nlp",
-            statusAr: "🧠 مشروع قادم قريبًا",
-            statusEn: "🧠 Upcoming Project",
-            descAr: "معالجة اللغات الطبيعية لتصنيف آراء وانطباعات النصوص (إيجابي / سلبي / محايد) باللغتين العربية والإنجليزية.",
-            descEn: "Natural Language Processing system classifying text sentiments into positive, negative, or neutral metrics.",
+            statusAr: "قيد التطوير",
+            statusEn: "Upcoming",
+            descAr: "نظام معالجة لغات طبيعية لتصنيف الآراء والنصوص (إيجابي / سلبي / محايد) باللغتين العربية والإنجليزية.",
+            descEn: "Natural Language Processing system classifying bilingual text sentiments into positive, negative, or neutral.",
             tags: ["Python", "NLTK", "Scikit-Learn", "NLP"],
             githubUrl: "#",
-            demoUrl: "#",
-            featured: true
+            demoUrl: "#"
         },
         {
             id: 4,
-            titleAr: "مصنف صور للرؤية الحاسوبية (CNN Image Classifier)",
-            titleEn: "CNN Computer Vision Image Classifier",
+            titleAr: "مصنّف الصور بالشبكات العصبية",
+            titleEn: "CNN Computer Vision Classifier",
             category: "vision",
-            statusAr: "👁️ مشروع قادم قريبًا",
-            statusEn: "👁️ Upcoming Project",
-            descAr: "نموذج شبكات عصبية التلافيفية (CNN) لتصنيف الصور والتعرف على العناصر بدقة عالية.",
-            descEn: "Convolutional Neural Network model designed for image recognition and multi-class category classification.",
+            statusAr: "قيد التطوير",
+            statusEn: "Upcoming",
+            descAr: "نموذج شبكات عصبية التفافية (CNN) للتعرف على الصور وتصنيف العناصر متعددة الفئات بدقة عالية.",
+            descEn: "Convolutional Neural Network architecture engineered for multi-class image recognition and classification.",
             tags: ["PyTorch", "OpenCV", "Deep Learning", "CNN"],
             githubUrl: "#",
-            demoUrl: "#",
-            featured: false
+            demoUrl: "#"
         }
     ],
 
-    // بيانات التواصل وشبكات التواصل الاجتماعي
     contact: {
         email: "abdelhamid.elsayed@ai.menofia.edu.eg",
         locationAr: "شبين الكوم - محافظة المنوفية - مصر",

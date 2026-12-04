@@ -4,96 +4,58 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Abdelhamid Elsayed | الذكاء الاصطناعي وعلوم البيانات - جامعة المنوفية</title>
-    
+
     <!-- SEO Meta Tags -->
-    <meta name="description" content="البورتفوليو الشخصي للمهندس Abdelhamid Elsayed - طالب كلية الذكاء الاصطناعي جامعة المنوفية دفعة 2025 قسم علوم البيانات. مهتم بالتعلم الآلي والعميق وتحليل البيانات.">
+    <meta name="description" content="البورتفوليو الشخصي للمهندس Abdelhamid Elsayed - طالب كلية الذكاء الاصطناعي جامعة المنوفية دفعة 2025 قسم علوم البيانات.">
     <meta name="keywords" content="Abdelhamid Elsayed, عبدالحميد السيد, الذكاء الاصطناعي, علوم البيانات, جامعة المنوفية, Data Science, Machine Learning, Python, AI Portfolio">
     <meta name="author" content="Abdelhamid Elsayed">
-    
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Fira+Code:wght@400;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Fira+Code:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <!-- FontAwesome 6 Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="style.css?v=3.0">
+
+    <!-- Apple-Inspired Titanium & Bento Stylesheet -->
+    <link rel="stylesheet" href="style.css?v=5.0">
 </head>
 <body>
 
-    <!-- شاشة الأباجورة التفاعلية بالسحب قبل فتح الموقع -->
-    <div id="lampIntroScreen" class="lamp-intro-screen">
-        <!-- تراكب الإضاءة النيون العميقة -->
-        <div class="lamp-bg-glow" id="lampBgGlow"></div>
-        <div class="lamp-light-cone" id="lampLightCone"></div>
+    <!-- شريط تقدم التمرير الدقيق أعلى الشاشة -->
+    <div id="scrollProgressBar" class="scroll-progress-bar" aria-hidden="true"></div>
 
-        <div class="lamp-stage">
-            <!-- السلك العلوي المعلق من الشاشة -->
-            <div class="lamp-wire"></div>
-            
-            <!-- هيكل الأباجورة الديكوري -->
-            <div class="lamp-fixture">
-                <div class="lamp-cap"></div>
-                <div class="lamp-shade">
-                    <div class="lamp-shade-inner"></div>
-                    <div class="lamp-bulb" id="lampBulb"></div>
-                </div>
-            </div>
-            
-            <!-- حبل السحب التفاعلي -->
-            <div class="pull-cord-container" id="pullCordContainer">
-                <svg class="cord-svg" id="cordSvg" viewBox="0 0 40 140">
-                    <path id="cordPath" d="M 20 0 Q 20 60 20 120" stroke="rgba(255, 255, 255, 0.75)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-                </svg>
-                
-                <div class="pull-handle" id="pullHandle" role="button" aria-label="شد الحبل لإضاءة الموقع">
-                    <div class="handle-bead"></div>
-                    <div class="handle-ring"></div>
-                    <div class="handle-glow"></div>
-                </div>
-            </div>
-        </div>
-
-        <!-- مربع التعليمات التفاعلي -->
-        <div class="lamp-hint-box" id="lampHintBox">
-            <div class="hint-badge-pill">
-                <i class="fas fa-hand-pointer pulse-icon"></i>
-                <span id="lampHintText">شد الحبل لأسفل لإضاءة الموقع 💡</span>
-            </div>
-            <p class="hint-subtext" id="lampHintSubtext">Pull the cord down to light up the site</p>
-        </div>
+    <!-- خلفية الإضاءة المحيطية الهادئة (Ambient Studio Glow) -->
+    <div class="studio-ambient" aria-hidden="true">
+        <div class="ambient-light ambient-top"></div>
+        <div class="ambient-light ambient-mid"></div>
     </div>
-
-    <!-- خلفية النود العصبية التفاعلية -->
-    <canvas id="neural-canvas"></canvas>
 
     <!-- طبقة الخلفية المعتمة لقائمة الهاتف -->
     <div id="navOverlay" class="nav-overlay"></div>
 
-    <!-- شريط التنقل العلوي (Navigation Glassbar) -->
-    <header class="navbar">
+    <!-- شريط التنقل العلوي الزجاجي (Apple Frosted Glass Navbar) -->
+    <header class="navbar" id="navbar">
         <div class="nav-container">
             <a href="#hero" class="brand-logo">
-                <div class="brand-icon"><i class="fas fa-brain"></i></div>
-                <div class="brand-text"><span id="navName">Abdelhamid Elsayed</span></div>
+                <span class="brand-dot" aria-hidden="true"></span>
+                <span class="brand-text" id="navName">Abdelhamid Elsayed</span>
             </a>
 
-            <ul class="nav-links">
-                <li><a href="#hero" class="nav-link active">الرئيسية</a></li>
-                <li><a href="#about" class="nav-link">عن Abdelhamid</a></li>
-                <li><a href="#skills" class="nav-link">المهارات والتقنيات</a></li>
-                <li><a href="#projects" class="nav-link">معرض المشاريع</a></li>
-                <li><a href="#timeline" class="nav-link">المسيرة الأكاديمية</a></li>
-                <li><a href="#contact" class="nav-link">تواصل معي</a></li>
-            </ul>
+            <nav aria-label="Main Navigation">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#hero" class="nav-link active" data-i18n="nav.hero">الرئيسية</a></li>
+                    <li><a href="#about" class="nav-link" data-i18n="nav.about">نبذة عني</a></li>
+                    <li><a href="#skills" class="nav-link" data-i18n="nav.skills">المهارات</a></li>
+                    <li><a href="#projects" class="nav-link" data-i18n="nav.projects">المشاريع</a></li>
+                    <li><a href="#timeline" class="nav-link" data-i18n="nav.timeline">المسيرة</a></li>
+                    <li><a href="#contact" class="nav-link" data-i18n="nav.contact">تواصل معي</a></li>
+                </ul>
+            </nav>
 
             <div class="nav-actions">
-                <button id="lampReplayBtn" class="lamp-replay-btn" title="إعادة إطفاء/تشغيل الأباجورة Toggle Lamp">
-                    <i class="fas fa-lightbulb"></i>
-                </button>
-                <button id="langToggleBtn" class="lang-btn" title="تغيير اللغة Switch Language">
+                <button id="langToggleBtn" class="lang-btn" title="Switch Language / تغيير اللغة">
                     <i class="fas fa-globe"></i>
                     <span class="lang-text">English</span>
                 </button>
@@ -104,250 +66,246 @@
         </div>
     </header>
 
-    <!-- قسم الاستقبال الرئيسي (Hero Section) -->
+    <!-- 1. قسم الواجهة الرئيسية (Apple Pro Editorial Hero) -->
     <section id="hero" class="hero">
         <div class="container">
             <div class="hero-grid">
-                <!-- الجزء النصي والتراحيبي -->
-                <div class="hero-text-content">
-                    <div class="badge-pill">
-                        <span class="badge-pulse"></span>
+                <div class="hero-content">
+                    <div class="eyebrow-pill hero-reveal" style="--delay: 0;">
+                        <span class="status-dot"></span>
                         <span id="heroBadgeText">كلية الذكاء الاصطناعي - جامعة المنوفية (قسم علوم البيانات - دفعة 2025)</span>
                     </div>
 
-                    <h1 class="hero-title">
-                        مرحباً، أنا <br>
-                        <span class="gradient-text" id="heroName">Abdelhamid Elsayed</span>
+                    <h1 class="hero-title hero-reveal" style="--delay: 1;">
+                        <span class="hero-greeting" id="heroGreeting">مرحباً، أنا</span>
+                        <span class="titanium-text" id="heroName">Abdelhamid Elsayed</span>
                     </h1>
 
-                    <div class="typing-container">
-                        <i class="fas fa-terminal" style="color: var(--primary-cyan); font-size: 1.1rem;"></i>
-                        <span id="typingText"></span>
-                        <span class="typing-cursor"></span>
+                    <div class="role-line hero-reveal" style="--delay: 2;">
+                        <span id="typingText" class="role-typing"></span>
+                        <span class="role-cursor" aria-hidden="true"></span>
                     </div>
 
-                    <p class="hero-description" id="heroBio">
-                        طالب بكلية الذكاء الاصطناعي بجامعة المنوفية (انضمام دفعة 2025)، متخصص في علوم البيانات. شغوف بتحويل البيانات الضخمة والمعقدة إلى رؤى تنبؤية وأنظمة ذكاء اصطناعي تفاعلية تخدم المستقبل.
+                    <p class="hero-description hero-reveal" id="heroBio" style="--delay: 3;">
+                        طالب بكلية الذكاء الاصطناعي بجامعة المنوفية (دفعة 2025) في قسم علوم البيانات.
                     </p>
 
-                    <div class="hero-buttons">
-                        <a href="#projects" class="btn btn-primary">
-                            <i class="fas fa-laptop-code"></i> استكشف معرض العمل
+                    <div class="hero-actions hero-reveal" style="--delay: 4;">
+                        <a href="#projects" class="apple-btn apple-btn-primary">
+                            <span id="ctaPrimaryText">استكشف المشاريع</span>
+                            <i class="fas fa-arrow-left cta-arrow"></i>
                         </a>
-                        <a href="#contact" class="btn btn-secondary">
-                            <i class="fas fa-paper-plane"></i> تواصل معي
+                        <a href="#contact" class="apple-btn apple-btn-ghost">
+                            <span id="ctaSecondaryText">تواصل معي</span>
+                            <i class="fas fa-chevron-left cta-chevron"></i>
                         </a>
                     </div>
                 </div>
 
-                <!-- الجزء البصري والصورة الشخصية -->
-                <div class="hero-image-wrapper">
-                    <div class="avatar-card">
-                        <div class="avatar-img-container">
-                            <img src="abdelhamid.png" alt="Abdelhamid Elsayed - طالب كلية الذكاء الاصطناعي جامعة المنوفية" id="heroPhoto">
+                <!-- بطاقة الصورة بتصميم Titanium Hardware -->
+                <div class="hero-visual hero-reveal" style="--delay: 2;">
+                    <div class="titanium-frame">
+                        <div class="frame-shine" aria-hidden="true"></div>
+                        <div class="avatar-media">
+                            <img src="abdelhamid.png" alt="Abdelhamid Elsayed - كلية الذكاء الاصطناعي جامعة المنوفية" id="heroPhoto">
                         </div>
 
-                        <!-- الشارات الطافية حول الصورة -->
-                        <div class="floating-badge badge-top">
-                            <i class="fas fa-graduation-cap" style="color: var(--primary-cyan);"></i>
-                            <div class="badge-info">
-                                <h5>جامعة المنوفية</h5>
-                                <p>علوم البيانات (دفعة 2025)</p>
+                        <div class="spec-chip chip-top">
+                            <span class="chip-icon"><i class="fas fa-graduation-cap"></i></span>
+                            <div>
+                                <strong id="badgeTopTitle">جامعة المنوفية</strong>
+                                <span id="badgeTopSub">علوم البيانات • 2025</span>
                             </div>
                         </div>
 
-                        <div class="floating-badge badge-bottom">
-                            <i class="fas fa-robot" style="color: var(--accent-purple);"></i>
-                            <div class="badge-info">
-                                <h5>ذكاء اصطناعي</h5>
-                                <p>Machine Learning & AI</p>
+                        <div class="spec-chip chip-bottom">
+                            <span class="chip-icon accent-purple"><i class="fas fa-microchip"></i></span>
+                            <div>
+                                <strong id="badgeBottomTitle">الذكاء الاصطناعي</strong>
+                                <span id="badgeBottomSub">ML &amp; Data Science</span>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-
-            <!-- شبكة الإحصائيات والأرقام الأكاديمية -->
-            <div class="stats-grid" id="statsContainer"></div>
         </div>
     </section>
 
-    <!-- قسم عن Abdelhamid (About Section) -->
-    <section id="about">
+    <!-- 2. قسم البنتو الرئيسي: نبذة عني والمجالات (Apple Bento Grid) -->
+    <section id="about" class="section-band">
         <div class="container">
-            <div class="section-header">
-                <span class="section-tag">هوية أكاديمية وشغف بالتقنية</span>
-                <h2 class="section-title">من هو Abdelhamid Elsayed؟</h2>
-                <p class="section-subtitle">نظرة عامة على الرؤية الأكاديمية ومجالات التخصص والاهتمامات المستقبلية في عالم علوم البيانات.</p>
+            <div class="section-header reveal-up">
+                <span class="section-tag" data-i18n="about.tag">نظرة شاملة</span>
+                <h2 class="section-title" data-i18n="about.title">البنية الأكاديمية والاهتمامات</h2>
+                <p class="section-subtitle" data-i18n="about.subtitle">توازن بين الأساس الرياضي والإحصائي في كلية الذكاء الاصطناعي والتطبيق البرمجي العملي.</p>
             </div>
 
-            <div class="about-grid">
-                <div class="about-text-card">
-                    <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--primary-cyan);">
-                        <i class="fas fa-quote-right" style="margin-left: 0.5rem;"></i> رحلتي في كلية الذكاء الاصطناعي
-                    </h3>
-                    <p id="aboutBio">
-                        أدرس حالياً في كلية الذكاء الاصطناعي بجامعة المنوفية قسم علوم البيانات (دفعة 2025). أتطلع لبناء أساس متين يجمع بين الجانب الأكاديمي النظري والتطبيق البرمجي الفعلي بلغة بايثون وقواعد البيانات ومكتبات التعلم الآلي.
-                    </p>
-                    <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem;">
-                        <span class="project-tag"><i class="fas fa-check-circle" style="color: var(--accent-emerald);"></i> تحليل البيانات (EDA)</span>
-                        <span class="project-tag"><i class="fas fa-check-circle" style="color: var(--accent-emerald);"></i> الخوارزميات التنبؤية</span>
-                        <span class="project-tag"><i class="fas fa-check-circle" style="color: var(--accent-emerald);"></i> بايثون وهياكل البيانات</span>
+            <!-- شبكة البنتو غير المتماثلة (Bento Grid) -->
+            <div class="bento-grid">
+                <!-- بطاقة القصة الرئيسية -->
+                <article class="bento-card bento-story bento-spotlight reveal-up">
+                    <div class="bento-kicker">
+                        <i class="fas fa-compass"></i>
+                        <span data-i18n="about.storyTitle">رحلتي في كلية الذكاء الاصطناعي</span>
                     </div>
+                    <p class="bento-lead" id="aboutBio"></p>
+                    <div class="bento-pills" id="aboutPills"></div>
+                </article>
+
+                <!-- بطاقات الإحصائيات السريعة (4 بطاقات بنتو) -->
+                <div class="bento-stats-cluster" id="statsContainer"></div>
+
+                <!-- بطاقات مجالات التركيز (4 بطاقات بنتو) -->
+                <div class="bento-focus-grid" id="focusContainer"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. قسم المهارات والتقنيات (Apple Spec Sheet) -->
+    <section id="skills" class="section-band section-alt">
+        <div class="container">
+            <div class="section-header reveal-up">
+                <span class="section-tag" data-i18n="skills.tag">المواصفات التقنية</span>
+                <h2 class="section-title" data-i18n="skills.title">المهارات والأدوات البرمجية</h2>
+                <p class="section-subtitle" data-i18n="skills.subtitle">حزمة التقنيات والمكتبات التي أستخدمها في بناء النماذج وتحليل البيانات.</p>
+            </div>
+
+            <div class="skills-bento" id="skillsContainer"></div>
+        </div>
+    </section>
+
+    <!-- 4. قسم معرض المشاريع (Apple Product Showcase + Segmented Control) -->
+    <section id="projects" class="section-band">
+        <div class="container">
+            <div class="section-header reveal-up">
+                <span class="section-tag" data-i18n="projects.tag">معرض الأعمال</span>
+                <h2 class="section-title" data-i18n="projects.title">مشاريع علوم البيانات والذكاء الاصطناعي</h2>
+                <p class="section-subtitle" data-i18n="projects.subtitle">مجموعة من المشاريع التطبيقية المصممة وفق منهجيات تحليل البيانات والتعلم الآلي.</p>
+            </div>
+
+            <!-- أزرار فلترة على طريقة Apple Segmented Control -->
+            <div class="segmented-control-wrap reveal-up">
+                <div class="segmented-control" role="tablist" aria-label="Project Categories">
+                    <button class="filter-btn active" data-filter="all" data-i18n="projects.filters.all">الكل</button>
+                    <button class="filter-btn" data-filter="ml" data-i18n="projects.filters.ml">التعلم الآلي</button>
+                    <button class="filter-btn" data-filter="analytics" data-i18n="projects.filters.analytics">تحليل البيانات</button>
+                    <button class="filter-btn" data-filter="nlp" data-i18n="projects.filters.nlp">معالجة اللغات</button>
+                    <button class="filter-btn" data-filter="vision" data-i18n="projects.filters.vision">الرؤية الحاسوبية</button>
                 </div>
-
-                <div class="focus-cards-grid" id="focusContainer"></div>
             </div>
+
+            <div class="projects-bento" id="projectsGrid"></div>
         </div>
     </section>
 
-    <!-- قسم المهارات والتقنيات (Skills Section) -->
-    <section id="skills" style="background: rgba(15, 23, 42, 0.3);">
+    <!-- 5. قسم المسيرة الأكاديمية (Editorial Milestones) -->
+    <section id="timeline" class="section-band section-alt">
         <div class="container">
-            <div class="section-header">
-                <span class="section-tag">أدوات وتحليلات</span>
-                <h2 class="section-title">المهارات والتقنيات البرمجية</h2>
-                <p class="section-subtitle">حزمة الأدوات والمكتبات التي أعمل بها وأدرسها بانتظام لتطوير النماذج وتحليل البيانات.</p>
+            <div class="section-header reveal-up">
+                <span class="section-tag" data-i18n="timeline.tag">المسار الأكاديمي</span>
+                <h2 class="section-title" data-i18n="timeline.title">محطات التطور والنمو</h2>
+                <p class="section-subtitle" data-i18n="timeline.subtitle">من الالتحاق بكلية الذكاء الاصطناعي بجامعة المنوفية نحو بناء حلول واقعية.</p>
             </div>
 
-            <div class="skills-container" id="skillsContainer"></div>
+            <div class="milestones-list" id="timelineContainer"></div>
         </div>
     </section>
 
-    <!-- قسم معرض المشاريع الهيكلي (Projects Showcase) -->
-    <section id="projects">
+    <!-- 6. قسم التواصل المباشر (Apple Connect Bento) -->
+    <section id="contact" class="section-band">
         <div class="container">
-            <div class="section-header">
-                <span class="section-tag">تطبيقات قادمة ومخططات</span>
-                <h2 class="section-title">معرض المشاريع وعلوم البيانات</h2>
-                <p class="section-subtitle">المشروعات والقوالب النموذجية الجاري العمل عليها لتكون حجر الأساس لبورتفوليو احترافي متكامل.</p>
+            <div class="section-header reveal-up">
+                <span class="section-tag" data-i18n="contact.tag">التواصل المباشر</span>
+                <h2 class="section-title" data-i18n="contact.title">لنبدأ محادثة</h2>
+                <p class="section-subtitle" data-i18n="contact.subtitle">متاح دائماً للنقاش حول مشاريع علوم البيانات والتعاون التقني عبر المنصات الرسمية.</p>
             </div>
 
-            <!-- أزرار الفلترة التصنيفية -->
-            <div class="project-filters">
-                <button class="filter-btn active" data-filter="all">الكل (All Projects)</button>
-                <button class="filter-btn" data-filter="ml">التعلم الآلي (Machine Learning)</button>
-                <button class="filter-btn" data-filter="analytics">تحليل البيانات (Analytics)</button>
-                <button class="filter-btn" data-filter="nlp">معالجة اللغات (NLP)</button>
-                <button class="filter-btn" data-filter="vision">الرؤية الحاسوبية (Vision)</button>
-            </div>
-
-            <!-- شبكة المشاريع -->
-            <div class="projects-grid" id="projectsGrid"></div>
-
-
-
-        </div>
-    </section>
-
-    <!-- قسم المسيرة الأكاديمية (Academic Timeline) -->
-    <section id="timeline" style="background: rgba(15, 23, 42, 0.2);">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">خطوات ومحطات</span>
-                <h2 class="section-title">المسيرة الأكاديمية والتطوير الذاتي</h2>
-                <p class="section-subtitle">التدرج الأكاديمي بكلية الذكاء الاصطناعي جامعة المنوفية (دفعة 2025) والأهداف المستقبلية.</p>
-            </div>
-
-            <div class="timeline" id="timelineContainer"></div>
-        </div>
-    </section>
-
-    <!-- قسم تواصل معي (Contact Section) -->
-    <section id="contact">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">شبكات التواصل والربط المباشر</span>
-                <h2 class="section-title">تواصل مع Abdelhamid Elsayed عبر مواقع التواصل</h2>
-                <p class="section-subtitle">يسعدني دائماً التواصل للنقاش حول مشاريع البيانات والذكاء الاصطناعي عبر منصات التواصل الاجتماعي الرسمية.</p>
-            </div>
-
-            <div class="contact-grid">
-                <!-- بطاقات بيانات الاتصال والمنصات -->
-                <div class="contact-info-card">
-                    <h3 style="font-size: 1.4rem; margin-bottom: 1.5rem; color: var(--text-main);">
-                        <i class="fas fa-paper-plane" style="color: var(--primary-cyan); margin-left: 0.5rem;"></i> المنصات وحسابات التواصل
+            <div class="contact-bento">
+                <!-- المنصات الرسمية -->
+                <div class="bento-card bento-spotlight contact-panel reveal-up">
+                    <h3 class="panel-heading">
+                        <i class="fas fa-at"></i>
+                        <span data-i18n="contact.channelsTitle">المنصات الرسمية</span>
                     </h3>
 
                     <div class="social-channels-list">
-                        <a href="https://www.facebook.com/share/1Er74hv423/" target="_blank" class="social-channel-card fb-card">
-                            <div class="channel-icon"><i class="fab fa-facebook-f"></i></div>
-                            <div class="channel-info">
-                                <h5>Facebook</h5>
-                                <p>Abdelhamid Elsayed</p>
+                        <a href="https://www.facebook.com/share/1Er74hv423/" target="_blank" class="social-row fb-row">
+                            <span class="social-icon"><i class="fab fa-facebook-f"></i></span>
+                            <div class="social-meta">
+                                <strong>Facebook</strong>
+                                <span>Abdelhamid Elsayed</span>
                             </div>
-                            <span class="channel-action"><i class="fas fa-external-link-alt"></i></span>
+                            <i class="fas fa-arrow-up-right-from-square social-ext"></i>
                         </a>
 
-                        <a href="https://www.instagram.com/medoe_lmarakby?igsh=YWpia3Bqc3B3bHo0" target="_blank" class="social-channel-card insta-card">
-                            <div class="channel-icon"><i class="fab fa-instagram"></i></div>
-                            <div class="channel-info">
-                                <h5>Instagram</h5>
-                                <p>@medoe_lmarakby</p>
+                        <a href="https://www.instagram.com/medoe_lmarakby?igsh=YWpia3Bqc3B3bHo0" target="_blank" class="social-row insta-row">
+                            <span class="social-icon"><i class="fab fa-instagram"></i></span>
+                            <div class="social-meta">
+                                <strong>Instagram</strong>
+                                <span>@medoe_lmarakby</span>
                             </div>
-                            <span class="channel-action"><i class="fas fa-external-link-alt"></i></span>
+                            <i class="fas fa-arrow-up-right-from-square social-ext"></i>
                         </a>
 
-                        <a href="https://t.me/MedoElmarakby" target="_blank" class="social-channel-card tg-card">
-                            <div class="channel-icon"><i class="fab fa-telegram-plane"></i></div>
-                            <div class="channel-info">
-                                <h5>Telegram</h5>
-                                <p>Medo Elmarakby (@MedoElmarakby)</p>
+                        <a href="https://t.me/MedoElmarakby" target="_blank" class="social-row tg-row">
+                            <span class="social-icon"><i class="fab fa-telegram-plane"></i></span>
+                            <div class="social-meta">
+                                <strong>Telegram</strong>
+                                <span>Medo Elmarakby (@MedoElmarakby)</span>
                             </div>
-                            <span class="channel-action"><i class="fas fa-external-link-alt"></i></span>
+                            <i class="fas fa-arrow-up-right-from-square social-ext"></i>
                         </a>
 
-                        <div class="social-channel-card wa-card">
-                            <div class="channel-icon"><i class="fab fa-whatsapp"></i></div>
-                            <div class="channel-info">
-                                <h5>WhatsApp</h5>
-                                <p>MedoElmarakby</p>
+                        <div class="social-row wa-row">
+                            <span class="social-icon"><i class="fab fa-whatsapp"></i></span>
+                            <div class="social-meta">
+                                <strong>WhatsApp</strong>
+                                <span>MedoElmarakby</span>
                             </div>
-                            <span class="channel-action"><i class="fas fa-check-circle" style="color: #25D366;"></i></span>
+                            <i class="fas fa-check-circle social-verified"></i>
                         </div>
                     </div>
 
-                    <div class="contact-method" style="margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
-                        <div class="contact-icon"><i class="fas fa-university"></i></div>
-                        <div class="contact-details">
-                            <h5>الجامعة والكلية</h5>
-                            <p>جامعة المنوفية - كلية الذكاء الاصطناعي (قسم علوم البيانات - دفعة 2025)</p>
+                    <div class="university-footnote">
+                        <span class="uni-icon"><i class="fas fa-university"></i></span>
+                        <div>
+                            <small data-i18n="contact.universityLabel">الجامعة والكلية</small>
+                            <p data-i18n="contact.universityValue">جامعة المنوفية — كلية الذكاء الاصطناعي (قسم علوم البيانات • دفعة 2025)</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- نموذج الرسائل المباشر لتوجيه المراسلة -->
-                <div class="contact-form-card">
-                    <h3 style="font-size: 1.4rem; margin-bottom: 0.8rem; color: var(--text-main);">
-                        <i class="fas fa-comment-dots" style="color: var(--primary-cyan); margin-left: 0.5rem;"></i> اكتب رسالتك واختر المنصة
+                <!-- محرر الرسائل السريع -->
+                <div class="bento-card bento-spotlight contact-panel reveal-up">
+                    <h3 class="panel-heading">
+                        <i class="fas fa-paper-plane"></i>
+                        <span data-i18n="contact.formTitle">أرسل رسالة مباشرة</span>
                     </h3>
-                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem; line-height: 1.6;">
-                        اكتب نص رسالتك أدناه ثم اضغط على زر المنصة التي تود مراسلتي من خلالها لفتح المحادثة فوراً!
-                    </p>
+                    <p class="panel-sub" data-i18n="contact.formSubtitle">اكتب رسالتك واختر المنصة المناسبة لفتح المحادثة فوراً.</p>
 
-                    <form id="contactForm">
-                        <div class="form-group">
-                            <label for="senderName">الاسم الكريم (Your Name)</label>
-                            <input type="text" id="senderName" class="form-input" placeholder="أدخل اسمك الكريم" required>
+                    <form id="contactForm" class="apple-form">
+                        <div class="field-group">
+                            <label for="senderName" data-i18n="contact.nameLabel">الاسم</label>
+                            <input type="text" id="senderName" class="apple-input" placeholder="اكتب اسمك هنا" required>
                         </div>
 
-                        <div class="form-group">
-                            <label for="senderMessage">نص الرسالة أو استفسار المشروع (Message)</label>
-                            <textarea id="senderMessage" class="form-textarea" placeholder="اكتب رسالتك هنا..." required></textarea>
+                        <div class="field-group">
+                            <label for="senderMessage" data-i18n="contact.msgLabel">الرسالة</label>
+                            <textarea id="senderMessage" class="apple-textarea" placeholder="اكتب تفاصيل رسالتك أو استفسارك..." required></textarea>
                         </div>
 
-                        <div class="social-send-actions">
-                            <button type="button" id="sendWhatsAppBtn" class="btn social-send-btn wa-btn">
-                                <i class="fab fa-whatsapp"></i> مراسلة عبر واتساب
+                        <div class="send-actions-grid">
+                            <button type="button" id="sendWhatsAppBtn" class="send-pill wa-pill">
+                                <i class="fab fa-whatsapp"></i> <span data-i18n="contact.waBtn">واتساب</span>
                             </button>
-                            <button type="button" id="sendTelegramBtn" class="btn social-send-btn tg-btn">
-                                <i class="fab fa-telegram-plane"></i> مراسلة عبر تليجرام
+                            <button type="button" id="sendTelegramBtn" class="send-pill tg-pill">
+                                <i class="fab fa-telegram-plane"></i> <span data-i18n="contact.tgBtn">تليجرام</span>
                             </button>
-                            <button type="button" id="sendFacebookBtn" class="btn social-send-btn fb-btn">
-                                <i class="fab fa-facebook-f"></i> تواصل عبر فيسبوك
+                            <button type="button" id="sendFacebookBtn" class="send-pill fb-pill">
+                                <i class="fab fa-facebook-f"></i> <span data-i18n="contact.fbBtn">فيسبوك</span>
                             </button>
-                            <button type="button" id="sendInstagramBtn" class="btn social-send-btn insta-btn">
-                                <i class="fab fa-instagram"></i> تواصل عبر إنستغرام
+                            <button type="button" id="sendInstagramBtn" class="send-pill insta-pill">
+                                <i class="fab fa-instagram"></i> <span data-i18n="contact.instaBtn">إنستغرام</span>
                             </button>
                         </div>
                     </form>
@@ -356,16 +314,13 @@
         </div>
     </section>
 
-    <!-- الفوتر السفلي (Footer) -->
-    <footer>
+    <!-- التذييل النظيف (Minimalist Apple Footer) -->
+    <footer class="apple-footer">
         <div class="container">
-            <p>
-                جميع الحقوق محفوظة &copy; 2026 <span>Abdelhamid Elsayed</span> | طالب كلية الذكاء الاصطناعي جامعة المنوفية (قسم علوم البيانات)
-            </p>
+            <p id="footerText">جميع الحقوق محفوظة &copy; 2026 Abdelhamid Elsayed — كلية الذكاء الاصطناعي، جامعة المنوفية.</p>
         </div>
     </footer>
 
-    <!-- تحميل البرمجيات والبيانات -->
     <script src="profileData.js"></script>
     <script src="app.js"></script>
 </body>
